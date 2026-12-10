@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/recipe-lock.schema.json",
+  "recipe": "recipe.pere-marquette-1225",
+  "recipeHash": "e07f65d78546aa0b",
+  "resolved": {
+    "engine": {
+      "ref": "rollingstock.steam-tender-loco-2-8-4",
+      "version": "2.0.0"
+    },
+    "tender": {
+      "ref": "rollingstock.tender-trucks",
+      "version": "2.0.0"
+    }
+  }
+}

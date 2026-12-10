@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/random",
+  "layer": 0,
+  "group": "foundation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "u32 hashes with WGSL twins, named seed derivation, a seeded random stream, and content hashes for cache identity.",
+  "dependsOn": [],
+  "contracts": [
+    { "id": "random.hash", "version": "1.0.0", "source": "src/hash.ts", "frozenBy": "test/known-answers.test.ts" },
+    { "id": "random.seed", "version": "1.0.0", "source": "src/seed.ts", "frozenBy": "test/known-answers.test.ts" },
+    { "id": "random.content", "version": "1.1.0", "source": "src/content.ts", "frozenBy": "test/known-answers.test.ts" }
+  ],
+  "implementations": []
+}

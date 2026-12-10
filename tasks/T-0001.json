@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0001",
+  "title": "Rigs as data and seed-grid contact sheets for the bench",
+  "status": "open",
+  "kind": "tooling",
+  "scope": [
+    "packages/tooling"
+  ],
+  "needsGpu": false,
+  "priority": "high",
+  "description": "The bench and `ee render` exist (scene mode, single-asset mode, software WebGPU). What remains: named rigs as JSON (turntable of N angles, close-up, silhouette, human-scale figure, distance steps, golden-hour and noon), and a seed-grid contact sheet for generators, so reviewers get the standard shot set from one command.",
+  "acceptance": [
+    "Rigs are JSON files under packages/tooling/bench/rigs; adding a rig needs no code",
+    "`ee render --asset <id> --rig seed-grid` produces one contact sheet of 12 seeds",
+    "`ee render --asset <id> --rig turntable` produces 8 views",
+    "Metrics JSON lists triangles and timings per shot"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Split on 2026-12-06: the bench, ee render and ee serve landed with the vertical slice; the render queue worker moved to T-0010."
+  ],
+  "updated": "2026-12-06"
+}

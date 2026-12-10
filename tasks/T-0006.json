@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0006",
+  "title": "Style guide and first rubrics",
+  "status": "open",
+  "kind": "docs",
+  "scope": [
+    "STYLE.md",
+    "rubrics/"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "Art director role. A STYLE.md setting the target look (realism level, palette rules, scale references, lighting moods) and rubrics for terrain, atmosphere, water and generators in general (seed-grid review). Ask the owner for the target look before writing; it is an open decision.",
+  "acceptance": [
+    "STYLE.md agreed with the owner",
+    "Rubrics for terrain, atmosphere, water and generator families, each versioned, with 1/3/5 anchors and the shots each criterion uses"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Owner gave the target look on 2026-12-06: realistic, after a reference photo of a steam train in a snowy wooded cutting under a grey-white sky. Realism over stylisation. STYLE.md should capture palette and value structure from that (high-key snow, near-black locomotive, dark trunks, low contrast)."
+  ],
+  "updated": "2026-12-06"
+}

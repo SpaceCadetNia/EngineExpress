@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0009",
+  "title": "Ground detail: grass tufts, bracken and snow variation near the line",
+  "status": "open",
+  "kind": "asset",
+  "scope": [
+    "packages/domain/vegetation",
+    "packages/domain/terrain",
+    "scenes/"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "In the reference, dead grass and bracken poke through the snow on the cutting sides and along the track. Add a tuft generator (thin blade clusters, snow on top) scattered densely near paths, and finer snow variation, since vertex colours at 2.5 m spacing are too coarse.",
+  "acceptance": [
+    "vegetation.grass-tuft generator passes asset conformance",
+    "snowy-hall scatters tufts along the cutting without adding more than 30% to render time",
+    "Snow near the track shows wind drift and dirt variation"
+  ],
+  "created": "2026-12-06"
+}

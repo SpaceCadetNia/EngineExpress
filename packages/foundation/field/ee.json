@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/field",
+  "layer": 0,
+  "group": "foundation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Scalar fields on the ground plane: combinators (fbm, ridged, warp, blend...) and FieldSpec, fields described as JSON.",
+  "dependsOn": ["@ee/math", "@ee/random", "@ee/noise"],
+  "contracts": [
+    { "id": "field.field2d", "version": "1.0.0", "source": "src/contract.ts" },
+    { "id": "field.spec", "version": "1.0.0", "source": "src/spec.ts", "schema": "../../../schemas/field-spec.schema.json" }
+  ],
+  "implementations": []
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/material",
+  "layer": 1,
+  "group": "representation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "MaterialSpec: a small physically based material description (base colour, roughness, metalness, emissive) that any backend can map.",
+  "dependsOn": [],
+  "contracts": [
+    { "id": "material.spec", "version": "1.0.0", "source": "src/index.ts" }
+  ],
+  "implementations": []
+}

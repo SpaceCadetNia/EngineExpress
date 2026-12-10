@@ -1,0 +1,14 @@
+{
+  "name": "@ee/motion",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vehicles on paths: sitting consists on curves and grades by their pivots, and a simple rolling model.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/recipe-lock.schema.json",
+  "title": "Recipe lockfile (recipes/<name>.lock.json)",
+  "description": "Exact versions a recipe was approved with, so it renders the same forever while the methods it uses keep improving. Upgrading is an explicit, reviewed change.",
+  "type": "object",
+  "required": [
+    "recipe",
+    "recipeHash",
+    "resolved"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "recipe": {
+      "type": "string"
+    },
+    "recipeHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "resolved": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "ref",
+          "version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          }
+        }
+      }
+    },
+    "approvedIn": {
+      "type": "string",
+      "description": "Review request id that approved this lock."
+    }
+  }
+}

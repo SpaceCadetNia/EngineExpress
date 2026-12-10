@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0013",
+  "title": "Terrain shapers: terrace and thermal erosion",
+  "status": "open",
+  "kind": "implementation",
+  "scope": [
+    "@ee/terrain"
+  ],
+  "needsGpu": false,
+  "priority": "low",
+  "description": "Add a terrain.shaper@1 method group (Field2D -> Field2D or grid -> grid) with conformance, and two implementations, terrace and thermal erosion, so hills get believable talus and banks.",
+  "acceptance": [
+    "Contract and conformance in ee.json",
+    "Two implementations with known answers",
+    "Usable from a scene spec"
+  ],
+  "created": "2026-12-06"
+}

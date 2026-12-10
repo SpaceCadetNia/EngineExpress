@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0010",
+  "title": "Render queue worker: process renders/queue and publish to the renders branch",
+  "status": "open",
+  "kind": "tooling",
+  "scope": [
+    "packages/tooling/cli",
+    "renders/"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "A long-running `ee worker` that watches renders/queue for RQ files, checks out the named commit in a temporary worktree, renders with `ee render`, publishes images to the renders branch under the request id, and updates the request status. Runs on the Mac with hardware WebGPU, or anywhere with software WebGPU.",
+  "acceptance": [
+    "An RQ file goes queued, rendering, done (or failed with an error) without a person",
+    "Images land on the renders branch only",
+    "Two workers never take the same request"
+  ],
+  "created": "2026-12-06"
+}

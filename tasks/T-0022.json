@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0022",
+  "title": "Coherent pastoral landscape from shared procedural land use",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene",
+    "@ee/catalog",
+    "@ee/railway",
+    "scenes/",
+    "schemas/scene.schema.json",
+    "reviews/",
+    "renders/",
+    "README.md",
+    "rubrics/pastoral-landscape.md"
+  ],
+  "needsGpu": true,
+  "description": "Shared seeded parcels govern seasonal color, woodland placement and fences; fix crossarm direction with an implementation major version; add a pastoral demonstration.",
+  "acceptance": [
+    "Deterministic land-use queries and matched boundaries",
+    "Pastures remain open while trees group at edges and uplands",
+    "Crossarms are perpendicular to wires",
+    "Verify passes and multi-scale render evidence is requested or captured"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Added pastoral-dale with shared parcels, slope suitability, woodland groves, fences and corrected telegraph crossarms. Visual evidence: out/renders/pastoral-suite.json; independent visual review pending.",
+    "Validated: 82 CPU tests, conformance and TypeScript pass; five 1280x800 SwiftShader captures inspected, with correct season phases and no browser warnings/errors. Evidence: out/renders/pastoral-suite.json."
+  ]
+}

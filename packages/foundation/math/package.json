@@ -1,0 +1,12 @@
+{
+  "name": "@ee/math",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scalar and small-vector maths with WGSL-matching semantics.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

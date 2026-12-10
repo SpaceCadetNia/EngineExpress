@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0042",
+  "title": "Gradual patchy snow accumulation without terrain overlap flicker",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene",
+    "@ee/backend-webgpu",
+    "@ee/catalog",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/snow-transition/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Separate accumulated ground snow from leaf growth thresholds. Use gradual depth and faded coherent patches, tint the ground from the same coverage field, align snow subdivisions to the rendered terrain, and use sample coverage for soft overlay onset. Retain idle pause and seasonal culling.",
+  "acceptance": [
+    "Onset is visibly faded before patches expand into full cover",
+    "Shallow snow does not intersect or fight the rendered soil mesh",
+    "Main and shadow passes share coverage and height rules",
+    "Transition phases and paused screenshots verify in software WebGPU and CPU checks pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "134 tests, conformance and TypeScript pass. Rendered onset, patch growth, expanding cover and full winter; final melt and summer regression captures completed and inspected. RR-0042 requests independent visual review.",
+    "Pastoral-dale browser check: repeated fixed-phase paused captures are byte-identical; paused redraw counters remain idle after the in-flight frame, camera redraw returns to idle, and resume/re-pause/restart pass without browser errors. Recorded in out/snow-transition-browser-check.json.",
+    "Snow height now spans the full seasonal blend. Ground tint and physical snow share retained-patch data. Matched terrain subdivisions plus a 15mm clearance remove shallow mesh intersections. Track/branch deposits use soft sample coverage and no leaf-fall drift. Distant geometry fades into the matching ground tint.",
+    "An initial verification wait was shorter than the in-flight software frame; the check was corrected to wait for that frame before asserting idle behavior. No additional redraw or simulation loop was found."
+  ]
+}

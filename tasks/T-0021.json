@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0021",
+  "title": "Grass and flowers at scale: instancing density and wind",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/vegetation",
+    "@ee/scene",
+    "@ee/backend-webgpu"
+  ],
+  "needsGpu": true,
+  "priority": "low",
+  "description": "Partly done 2026-12-08: a 'wild' grass kind (meadow and rough grass grown together with flowers and seed heads), cheaper 2-segment blades and 3,000 large patches along the line. Still to do: distance fade for ground cover so it can extend further without cost, and wind sway in the vertex shader.",
+  "acceptance": [
+    "Lineside reads as continuous grass within 20 m of the camera",
+    "Frame time on hardware stays under 16 ms for seasons-run",
+    "Wind is optional and off in captures for determinism"
+  ],
+  "created": "2026-12-08"
+}

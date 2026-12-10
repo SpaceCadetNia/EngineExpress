@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0011",
+  "title": "Tree LOD and impostors",
+  "status": "open",
+  "kind": "implementation",
+  "scope": [
+    "packages/domain/vegetation",
+    "packages/scene/scene",
+    "packages/backend/backend-webgpu"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "snowy-hall draws about 6 million triangles, mostly distant trees at full detail. Add detail levels (a merged low-poly crown, then camera-facing impostors photographed from the near mesh at load) and pick them by distance per instance.",
+  "acceptance": [
+    "Distant trees drawn as impostors generated in code at load (no image files)",
+    "snowy-hall draws under 2 million triangles with no visible change at 1280x720",
+    "Hand-over distance per instance varies so no ring is visible"
+  ],
+  "created": "2026-12-06"
+}

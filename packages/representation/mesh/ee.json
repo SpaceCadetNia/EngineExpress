@@ -1,0 +1,20 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/mesh",
+  "layer": 1,
+  "group": "representation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "MeshData (typed-array geometry every builder outputs and every backend reads), a MeshWriter with primitives, lathe, tube and sweep, merge/transform, and validateMesh.",
+  "dependsOn": [
+    "@ee/math"
+  ],
+  "contracts": [
+    {
+      "id": "mesh.meshdata",
+      "version": "1.2.0",
+      "source": "src/contract.ts"
+    }
+  ],
+  "implementations": []
+}

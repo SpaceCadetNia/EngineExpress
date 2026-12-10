@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0016",
+  "title": "Pere Marquette 1225: front end and detail review against the reference photos",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/rollingstock"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "First version reads as the class. Known gaps against the photos: the pilot and front running-board drop are too heavy; no herald, bell position and air-pump placement are approximate; no cab-roof ventilator, sand pipes, generator, or tender rivet lines. Compare with the owner's reference photos (look only, never trace) and refine.",
+  "acceptance": [
+    "Side and three-quarter renders reviewed against the reference photos with a rubric",
+    "Pilot reads as a cast pilot with steps; air pumps placed as on the class",
+    "No new binary files; version bumped and recipe re-locked"
+  ],
+  "created": "2026-12-07",
+  "notes": [
+    "2026-12-08 refinement pass (berkshire 2.0.0, tender-trucks 2.0.0): re-measured from the ScaleTrains elevation calibrated on 73 in driver centres (the first pass wrongly used 66 in) and the owner's Berkenpas drawing. Fixed boiler size and level top line, squat stack, removed an invented feedwater drum, shallow lettered sand-dome casing over the rear drivers, round steam dome, high running boards (2.85 m) with the stripe drop ahead of the stack, big cab with 8-pane window and roof overhang, open cast trailing truck, filled inner body so nothing shows through, longer tender with raised bunker, railed rear tank and riveted seams. Renderer now reflects the sky with Fresnel, so glossy black reads as shaped. Still to do: pilot and low front step are heavier than the drawings; no Walschaerts valve gear (T-0015); smaller fittings (sand pipes, generator, cab ventilator, herald)."
+  ],
+  "updated": "2026-12-08"
+}

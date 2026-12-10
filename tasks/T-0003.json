@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0003",
+  "title": "@ee/mesh: the MeshData contract and a mesh writer",
+  "status": "done",
+  "kind": "contract",
+  "scope": [
+    "packages/representation/mesh"
+  ],
+  "needsGpu": false,
+  "priority": "high",
+  "description": "Layer 1. A portable MeshData format (typed-array attributes: position, normal, uv, optional tangent/colour/custom; Uint32 indices; groups per material; bounds) and a writer for building meshes in code (vertices, triangles oriented by intended normal, quads, polygons, extrusion along a path, lathe). Plus a conformance-style validator: indices in range, no NaN, unit normals, consistent winding, finite bounds.",
+  "acceptance": [
+    "contract mesh.meshdata@1 declared in ee.json with a validator export",
+    "Writer covers triangle, quad, convex polygon, extrude and lathe, each tested",
+    "validateMesh returns a JSON report and catches each listed defect in tests",
+    "No dependencies beyond layer 0; environment portable"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Landed with the vertical slice: mesh.meshdata@1, MeshWriter (box, lathe, cylinder, sphere, tube, sweep with taper, polygon), merge/transform/recolor, validateMesh."
+  ],
+  "updated": "2026-12-06"
+}

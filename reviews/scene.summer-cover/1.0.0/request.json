@@ -1,0 +1,22 @@
+{
+  "$schema": "../../../schemas/review-request.schema.json",
+  "id": "RR-0032",
+  "subject": {
+    "kind": "implementation",
+    "id": "scene.summer-cover",
+    "version": "1.0.0"
+  },
+  "rubric": "rubrics/pastoral-landscape.md",
+  "evidence": {
+    "conformance": "out/grass-fans-verify.log",
+    "metrics": "out/renders/grass-fans-final/summer-cover.json",
+    "references": [
+      "reference/scenes/summer_concept.png",
+      "out/renders/grass-fans-final/summer-cover.png",
+      "out/renders/grass-fans-pastoral/pastoral-dale.png",
+      "out/renders/grass-fans-winter/summer-cover.png"
+    ]
+  },
+  "requestedBy": "codex",
+  "created": "2026-12-09"
+}

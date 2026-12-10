@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/recipe.schema.json",
+  "title": "Recipe (recipes/<name>.recipe.json)",
+  "description": "A specific, stable asset: generators and parts with fixed parameters and seeds, plus how they are assembled. Pinned by a sibling .lock.json.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "uses"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^recipe\\.[a-z0-9-]+(\\.[a-z0-9-]+)*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "uses": {
+      "type": "object",
+      "description": "Alias -> generator, part or other recipe, with a semver range. The lockfile pins exact versions.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "ref",
+          "range"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "root": {
+      "$ref": "#/$defs/node",
+      "description": "A rigid assembly. Give this or consist."
+    },
+    "consist": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Vehicles coupled front to back; each is placed on the track separately so the train follows curves and grades.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "use"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gap": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "use": {
+          "type": "string",
+          "description": "An alias from uses. Omit for a pure grouping node."
+        },
+        "params": {
+          "type": "object"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transform": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "position": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "rotation": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "Euler XYZ, radians."
+            },
+            "scale": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "attach": {
+          "type": "object",
+          "required": [
+            "to",
+            "anchor",
+            "own"
+          ],
+          "additionalProperties": false,
+          "description": "Place this node so its `own` anchor lands on the `anchor` of the earlier node `to` (a tender behind its engine).",
+          "properties": {
+            "to": {
+              "type": "string"
+            },
+            "anchor": {
+              "type": "string"
+            },
+            "own": {
+              "type": "string"
+            },
+            "gap": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "root"
+      ]
+    },
+    {
+      "required": [
+        "consist"
+      ]
+    }
+  ]
+}

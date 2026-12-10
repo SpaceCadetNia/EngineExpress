@@ -1,0 +1,40 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0027",
+  "title": "Convincing woodland edge: crowns, sward, understory and foliage lighting",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/vegetation",
+    "@ee/scene",
+    "@ee/catalog",
+    "@ee/backend-webgpu",
+    "@ee/bench",
+    "@ee/cli",
+    "schemas/scene.schema.json",
+    "scenes/",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/",
+    "rubrics/pastoral-landscape.md"
+  ],
+  "needsGpu": false,
+  "description": "Add versioned broadleaf and grass generators, terrain-conforming ground-cover distribution, canopy-led shrub/sapling transitions and thin-foliage lighting. Preserve old generator versions; validate two seeds across seasons and scales using local CPU rendering. No other agents or workers available.",
+  "acceptance": [
+    "Broadleaf crowns have volumetric branch-supported clusters instead of large flat sheets",
+    "Trackside sward is continuous and follows terrain",
+    "Understory follows canopy, moisture and corridor constraints",
+    "Foliage lighting preserves depth with restrained transmission",
+    "CPU checks, known answers and local multi-seed seasonal captures pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Implemented candidate broadleaf/grass v2 while preserving v1, world-anchored connected sward with terrain-triangle seating and matching shadows, canopy-led shrubs/saplings, and thin-foliage lighting.",
+    "Added near-detail mesh selection with a 5% distance dead band so the moving camera can approach coarse woodland without retaining chunky close crowns. Smooth cross-fades and culling remain future work.",
+    "Validated locally: 101 tests, conformance and TypeScript pass; eight two-seed/four-season close/wide captures plus coarse-slope contact regression inspected. Autumn/winter near-detail regression captures replace the affected suite entries; no browser errors or warnings. Evidence: out/renders/woodland-suite.json and woodland-validation.json.",
+    "No external agents, render workers or independent reviewer were available. Review request RR-0027 is recorded; changes remain in-review. Full-world geometry is still expensive and hardware interactive frame time was not benchmarked."
+  ]
+}

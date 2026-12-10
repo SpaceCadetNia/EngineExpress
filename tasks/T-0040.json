@@ -1,0 +1,31 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0040",
+  "title": "Idle pause and view-dependent rendering cleanup",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/bench",
+    "@ee/backend-webgpu",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/performance/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Stop simulation, uploads and redraws while paused; coalesce camera interaction and cap active rendering cadence. Cull main and shadow instance work using conservative transformed bounds and existing grass/detail distances. Preserve off-screen shadow casters in the light volume and verify screenshot behavior in a real browser.",
+  "acceptance": [
+    "Paused and hidden views do no repeated GPU or simulation work",
+    "Camera interaction still redraws while paused and no interactions are lost during an in-flight frame",
+    "Culling conservatively preserves visible objects and light-volume shadow casters",
+    "CPU checks and software render verification pass with reduced scene submissions"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "131 tests, conformance and TypeScript pass. Native software-WebGPU summer and winter captures inspected with no browser warnings/errors. Interactive pause/zoom/resume/re-pause/restart check recorded in out/performance-browser-check.json.",
+    "Tested summer camera: main submissions reduced from about 98.9M to 7.33M triangles; shadow submissions 6.07M. Software frame time reduced from 23.4s to 3.39s. Winter: main 8.11M, shadows 8.81M, software frame 3.21s. Hardware performance not measured.",
+    "Paused or hidden views stop scheduling; one already-submitted frame may finish. Initial assembly/upload cost remains. Conservative seated bounds and separate light frustum preserve terrain contact and offscreen shadows. Static buffers only upload when their contents change.",
+    "A browser-only native callback receiver error was found and fixed during verification. Review requested in RR-0040; CLI textual metric reporting follow-up tracked in T-0041."
+  ]
+}

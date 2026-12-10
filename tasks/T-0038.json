@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0038",
+  "title": "Keep catalogue fixtures independent of full-size snow scene builds",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/catalog"
+  ],
+  "needsGpu": false,
+  "description": "Existing catalogue tests lower terrain resolution but inherit the new full-landscape snow mesh. Exclude unrelated snow from those focused fixtures and add a small real-catalogue snow integration test for rail and river constraints.",
+  "acceptance": [
+    "Existing focused tests avoid unnecessary full-size snow geometry",
+    "A bounded integration test verifies snow geometry, seasonal keys, rail clearance and open water"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "Full verification and TypeScript pass in out/pastoral-snow-verify.log and out/pastoral-snow-types.log. Focused catalogue fixtures exclude unrelated full-size snow; bounded integration covers rail clearance, open river exclusion, summer keys and track snow.",
+    "Final winter software capture inspected: out/renders/pastoral-snow-winter-final/pastoral-dale.png; build 26.3 s and software frame 22.4 s. Full-map snow uses 12 m pillows and a 4 m mesh step; cached halo samples retain shared tile normals and soil-root positions.",
+    "The original launch command, initial summer phase and 160-second year are retained. Summer render regression completed and inspected: green fields, leafed trees and uncovered track return, with no snow layer visible. Independent visual review requested in RR-0037."
+  ]
+}

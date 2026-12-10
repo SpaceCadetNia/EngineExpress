@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/package.schema.json",
+  "title": "EngineExpress package manifest (ee.json)",
+  "description": "Declares where a package sits in the architecture and what it promises. Checked by `ee check`.",
+  "type": "object",
+  "required": ["id", "layer", "group", "environment", "stability", "purpose", "dependsOn", "contracts", "implementations"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^@ee/[a-z][a-z0-9-]*$" },
+    "layer": { "type": "integer", "minimum": 0, "maximum": 5, "description": "0 foundation, 1 representation, 2 domain, 3 scene, 4 backend, 5 tooling. Dependencies may only point to the same or a lower layer." },
+    "group": { "enum": ["foundation", "representation", "domain", "scene", "backend", "tooling"] },
+    "environment": { "enum": ["portable", "browser", "node", "native"], "description": "portable: no DOM, no Node, no engine; runs anywhere JavaScript runs." },
+    "stability": { "enum": ["experimental", "stable", "deprecated"] },
+    "purpose": { "type": "string", "minLength": 10 },
+    "dependsOn": { "type": "array", "items": { "type": "string", "pattern": "^@ee/[a-z][a-z0-9-]*$" } },
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "source": { "type": "string" },
+          "schema": { "type": "string" },
+          "frozenBy": { "type": "string", "description": "Test file holding known-answer values for this contract." },
+          "conformance": {
+            "type": "object",
+            "required": ["module", "export"],
+            "additionalProperties": false,
+            "properties": { "module": { "type": "string" }, "export": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "implementations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "contract", "version", "module", "export", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$" },
+          "contract": { "type": "string" },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "module": { "type": "string" },
+          "export": { "type": "string" },
+          "status": { "enum": ["candidate", "available", "default", "deprecated"] }
+        }
+      }
+    }
+  }
+}

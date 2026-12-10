@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0025",
+  "title": "Groundwater-guided woodland and grass from known surface water",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene",
+    "@ee/bench",
+    "@ee/cli",
+    "@ee/catalog",
+    "schemas/scene.schema.json",
+    "scenes/pastoral-dale.scene.json",
+    "README.md",
+    "reviews/",
+    "rubrics/pastoral-landscape.md"
+  ],
+  "needsGpu": false,
+  "description": "Estimate shallow moisture from basin water, river levels and terrain drainage; use it for substantially denser woodland and grass and expose a groundwater map.",
+  "acceptance": [
+    "Moisture declines away from water and above its level",
+    "Trees and grass occupy moist ground while avoiding open water and track",
+    "Groundwater map works without WebGPU",
+    "CPU checks and visual captures pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Reusable parameterized groundwaterMap and moistureHabitat drive woodland and grass. Population budgets accept densityPerHectare. Tests verify water distance, head depth, ridge resistance, source translation, scaling by area and river-biased placement.",
+    "Final evidence: out/renders/groundwater-final-suite.json (seven verified captures; maps with WebGPU disabled, 3D through CPU SwiftShader; no browser warnings/errors). CPU tests, conformance and TypeScript pass. Independent visual review pending."
+  ]
+}

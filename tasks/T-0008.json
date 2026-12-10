@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0008",
+  "title": "Steam and smoke: plume generator and renderer support",
+  "status": "open",
+  "kind": "implementation",
+  "scope": [
+    "packages/domain",
+    "packages/backend/backend-webgpu",
+    "packages/scene/scene"
+  ],
+  "needsGpu": false,
+  "priority": "high",
+  "description": "The reference look is dominated by steam: a white billowing plume from the chimney with darker smoke inside it, drifting back over the train. Needs a portable plume description (puff positions, sizes and densities over time, deterministic in age) and backend support for soft translucent volumes or lit billboards, with no texture files: puff shapes generated in code.",
+  "acceptance": [
+    "A plume can be attached to an anchor of a recipe (the chimney) from the scene spec",
+    "Puffs are deterministic for a given time, so a frame can be rebuilt exactly",
+    "The backend draws them translucent, lit by the atmosphere, sorted or order-independent",
+    "snowy-hall renders with a plume that reads as steam, reviewed against the reference look"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "2026-12-07: scenes/pm1225-run.scene.json now has a moving Berkshire; the plume should attach to the recipe's engine `chimney` anchor and drift with the train's speed from poseTrains."
+  ],
+  "updated": "2026-12-07"
+}

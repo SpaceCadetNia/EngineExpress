@@ -1,0 +1,4 @@
+{
+  "$schema": "./schemas/blob-allowlist.schema.json",
+  "entries": []
+}

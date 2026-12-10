@@ -1,0 +1,1234 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "id": "scene.pastoral-dale",
+  "version": "6.0.0",
+  "description": "A railway through quiet hay meadows, gated survey fences and wooded shoulders. Shared seeded parcels govern land color and planting at every scale.",
+  "environment": {
+    "model": "atmosphere.analytic",
+    "sunPath": "winter-north",
+    "weather": "clear",
+    "hour": 10.8,
+    "seasons": {
+      "start": 0.48,
+      "secondsPerYear": 160,
+      "weather": [
+        {
+          "cloudCover": 0.12,
+          "visibility": 6000,
+          "overcastTint": "#d1dbea",
+          "groundAlbedo": 0.75
+        },
+        {
+          "cloudCover": 0.12,
+          "visibility": 30000,
+          "overcastTint": "#c8ccd2",
+          "groundAlbedo": 0.2
+        },
+        {
+          "cloudCover": 0.08,
+          "visibility": 30000,
+          "overcastTint": "#c8ccd2",
+          "groundAlbedo": 0.18
+        },
+        {
+          "cloudCover": 0.15,
+          "visibility": 22000,
+          "overcastTint": "#cfc8bc",
+          "groundAlbedo": 0.22
+        }
+      ]
+    }
+  },
+  "terrain": {
+    "size": 2600,
+    "resolution": 420,
+    "field": {
+      "op": "add",
+      "inputs": [
+        {
+          "op": "scale",
+          "by": 95,
+          "source": {
+            "op": "warp",
+            "source": {
+              "op": "fbm",
+              "octaves": 2,
+              "seed": 21,
+              "source": {
+                "op": "frequency",
+                "value": 0.0009,
+                "source": {
+                  "op": "noise",
+                  "seed": 21
+                }
+              }
+            },
+            "by": [
+              {
+                "op": "frequency",
+                "value": 0.0014,
+                "source": {
+                  "op": "noise",
+                  "seed": 61
+                }
+              },
+              {
+                "op": "frequency",
+                "value": 0.0014,
+                "source": {
+                  "op": "noise",
+                  "seed": 62
+                }
+              }
+            ],
+            "amount": 120
+          }
+        },
+        {
+          "op": "scale",
+          "by": 0.5,
+          "source": {
+            "op": "fbm",
+            "octaves": 3,
+            "seed": 22,
+            "source": {
+              "op": "frequency",
+              "value": 0.008,
+              "source": {
+                "op": "noise",
+                "seed": 22
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shapes": [
+      {
+        "op": "valley",
+        "points": [
+          [
+            20,
+            -1400
+          ],
+          [
+            10,
+            -800
+          ],
+          [
+            50,
+            -450
+          ],
+          [
+            40,
+            -60
+          ],
+          [
+            15,
+            300
+          ],
+          [
+            40,
+            650
+          ],
+          [
+            60,
+            1000
+          ],
+          [
+            45,
+            1400
+          ]
+        ],
+        "floorHalfWidth": 170,
+        "shoulder": 420,
+        "sink": 10,
+        "roughness": 0.12,
+        "smoothing": 500
+      }
+    ],
+    "surface": {
+      "impl": "surface.pastoral",
+      "params": {
+        "seed": 3
+      }
+    },
+    "snowCover": {
+      "seed": 118,
+      "depth": 0.8,
+      "pillowScale": 12,
+      "step": 4
+    }
+  },
+  "paths": {
+    "main": {
+      "points": [
+        [
+          -30,
+          -800
+        ],
+        [
+          -10,
+          -560
+        ],
+        [
+          25,
+          -300
+        ],
+        [
+          0,
+          -60
+        ],
+        [
+          -28,
+          200
+        ],
+        [
+          -5,
+          460
+        ],
+        [
+          30,
+          800
+        ]
+      ],
+      "smoothing": 90,
+      "maxGrade": 0.012
+    },
+    "river": {
+      "points": [
+        [
+          100,
+          -1300
+        ],
+        [
+          85,
+          -800
+        ],
+        [
+          115,
+          -500
+        ],
+        [
+          80,
+          -150
+        ],
+        [
+          105,
+          150
+        ],
+        [
+          75,
+          450
+        ],
+        [
+          110,
+          800
+        ],
+        [
+          90,
+          1300
+        ]
+      ],
+      "smoothing": 160
+    }
+  },
+  "corridors": [
+    {
+      "path": "main",
+      "halfWidth": 3,
+      "falloff": 12,
+      "depth": 0.66
+    },
+    {
+      "path": "river",
+      "halfWidth": 5,
+      "falloff": 7,
+      "depth": 1.8
+    }
+  ],
+  "objects": [
+    {
+      "name": "track",
+      "use": "railway.track",
+      "range": "^2",
+      "seed": 2,
+      "onPath": "main",
+      "pathParam": "path",
+      "pathY": "path",
+      "params": {
+        "snowDepth": 0.14,
+        "seasonal": true
+      }
+    },
+    {
+      "name": "telegraph",
+      "use": "railway.telegraph-line",
+      "range": "^2",
+      "seed": 5,
+      "onPath": "main",
+      "pathParam": "path",
+      "pathOffset": 5.5,
+      "pathY": "ground",
+      "params": {
+        "offset": 0,
+        "spacing": 48,
+        "arms": 2,
+        "snow": 0,
+        "seasonal": true
+      }
+    },
+    {
+      "name": "river",
+      "use": "terrain.water-ribbon",
+      "range": "^1",
+      "onPath": "river",
+      "pathParam": "path",
+      "pathY": "path",
+      "params": {
+        "width": 18,
+        "drop": 1
+      }
+    },
+    {
+      "name": "pm1225",
+      "use": "recipe.pere-marquette-1225",
+      "at": {
+        "path": "main",
+        "distance": 60
+      },
+      "motion": {
+        "model": "rolling",
+        "preset": "berkshire",
+        "targetSpeed": 15,
+        "throttle": 0.8,
+        "startDelay": 1,
+        "stopMargin": 60
+      }
+    }
+  ],
+  "scatter": [
+    {
+      "name": "oaks",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "count": 36,
+      "seed": 41,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "spacing": 7,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "oak",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "within": {
+        "path": "main",
+        "distance": 30
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 8
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "side": "right",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "birches",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "count": 32,
+      "seed": 42,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "spacing": 4.5,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "birch",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "within": {
+        "path": "main",
+        "distance": 30
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 7
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "side": "right",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "beeches",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "count": 14,
+      "seed": 43,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "spacing": 8,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "beech",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "within": {
+        "path": "main",
+        "distance": 32
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 9
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "side": "right",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "hawthorns",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "count": 32,
+      "seed": 44,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "spacing": 3.5,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "hawthorn",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "within": {
+        "path": "main",
+        "distance": 16
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 5
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "side": "right",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "cherries",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "count": 11,
+      "seed": 45,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "spacing": 6,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "cherry",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "within": {
+        "path": "main",
+        "distance": 24
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 7
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "side": "right",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "bluebells",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 5,
+      "count": 900,
+      "seed": 54,
+      "region": [
+        -450,
+        -820,
+        450,
+        820
+      ],
+      "within": {
+        "path": "main",
+        "distance": 28
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 6
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "spacing": 1.4,
+      "scale": [
+        0.8,
+        1.25
+      ],
+      "params": {
+        "kind": "bluebell",
+        "radius": 0.9,
+        "density": 1,
+        "flowers": 1,
+        "winterCover": 1,
+        "broadBlades": 0.28
+      },
+      "side": "right",
+      "habitat": "grass"
+    },
+    {
+      "name": "field-hawthorns",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 3,
+      "count": 95,
+      "seed": 49,
+      "region": [
+        -600,
+        -1100,
+        600,
+        1100
+      ],
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 24
+        },
+        {
+          "path": "river",
+          "distance": 9
+        }
+      ],
+      "spacing": 10,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "hawthorn",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 3
+      },
+      "habitat": "edge",
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "woods-oak",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 5,
+      "seed": 46,
+      "region": [
+        -1000,
+        -1150,
+        1000,
+        1150
+      ],
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 40
+        },
+        {
+          "path": "river",
+          "distance": 14
+        }
+      ],
+      "spacing": 6.5,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "oak",
+        "height": 0,
+        "leafDensity": 1.17,
+        "snow": 0.8,
+        "depth": 2
+      },
+      "habitat": "woodland",
+      "densityPerHectare": 5.635,
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "woods-birch",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 5,
+      "seed": 47,
+      "region": [
+        -1000,
+        -1150,
+        1000,
+        1150
+      ],
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 40
+        },
+        {
+          "path": "river",
+          "distance": 14
+        }
+      ],
+      "spacing": 5,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "birch",
+        "height": 0,
+        "leafDensity": 1.17,
+        "snow": 0.8,
+        "depth": 2
+      },
+      "habitat": "woodland",
+      "densityPerHectare": 3.946,
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "woods-beech",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 5,
+      "seed": 48,
+      "region": [
+        -1000,
+        -1150,
+        1000,
+        1150
+      ],
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 40
+        },
+        {
+          "path": "river",
+          "distance": 14
+        }
+      ],
+      "spacing": 7,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "beech",
+        "height": 0,
+        "leafDensity": 1.17,
+        "snow": 0.8,
+        "depth": 2
+      },
+      "habitat": "woodland",
+      "densityPerHectare": 3.946,
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "conifers",
+      "use": "vegetation.tree.snow-conifer",
+      "range": "^2",
+      "variants": 3,
+      "seed": 33,
+      "region": [
+        -1000,
+        -1150,
+        1000,
+        1150
+      ],
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 60
+        },
+        {
+          "path": "river",
+          "distance": 20
+        }
+      ],
+      "spacing": 5.5,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "snow": 0.7,
+        "seasonal": true
+      },
+      "habitat": "woodland",
+      "densityPerHectare": 2.439,
+      "layer": "canopy"
+    },
+    {
+      "name": "riverside-willows",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 3,
+      "count": 70,
+      "seed": 57,
+      "region": [
+        -400,
+        -850,
+        400,
+        850
+      ],
+      "within": {
+        "path": "river",
+        "distance": 16
+      },
+      "avoid": [
+        {
+          "path": "river",
+          "distance": 9
+        },
+        {
+          "path": "main",
+          "distance": 12
+        }
+      ],
+      "spacing": 9,
+      "scale": [
+        0.6,
+        1.45
+      ],
+      "params": {
+        "species": "birch",
+        "height": 0,
+        "leafDensity": 1.3,
+        "snow": 0.8,
+        "depth": 0
+      },
+      "layer": "canopy",
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "riverbank-grass",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 4,
+      "count": 900,
+      "seed": 59,
+      "region": [
+        -400,
+        -1000,
+        400,
+        1000
+      ],
+      "within": {
+        "path": "river",
+        "distance": 13
+      },
+      "avoid": [
+        {
+          "path": "river",
+          "distance": 8.5
+        },
+        {
+          "path": "main",
+          "distance": 3
+        }
+      ],
+      "spacing": 1.8,
+      "scale": [
+        0.9,
+        1.4
+      ],
+      "params": {
+        "kind": "rough",
+        "radius": 1.2,
+        "density": 0.22,
+        "flowers": 1,
+        "winterCover": 1,
+        "segments": 2,
+        "broadBlades": 0.28
+      },
+      "habitat": "grass"
+    },
+    {
+      "name": "pond-reeds",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 3,
+      "count": 160,
+      "seed": 60,
+      "region": [
+        -125,
+        -425,
+        -35,
+        -335
+      ],
+      "spacing": 1.4,
+      "scale": [
+        1,
+        1.5
+      ],
+      "density": {
+        "threshold": 0,
+        "field": {
+          "op": "constant",
+          "value": 1
+        }
+      },
+      "params": {
+        "kind": "rough",
+        "radius": 1,
+        "density": 0.22,
+        "flowers": 0.5,
+        "winterCover": 1,
+        "segments": 2,
+        "broadBlades": 0.28
+      },
+      "habitat": "grass"
+    },
+    {
+      "name": "water-fed-meadow",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 4,
+      "seed": 71,
+      "region": [
+        -1250,
+        -1250,
+        1250,
+        1250
+      ],
+      "spacing": 2.1,
+      "scale": [
+        0.9,
+        1.35
+      ],
+      "habitat": "grass",
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 4
+        },
+        {
+          "path": "river",
+          "distance": 12
+        }
+      ],
+      "params": {
+        "kind": "meadow",
+        "radius": 2,
+        "density": 0.22,
+        "flowers": 0.5,
+        "winterCover": 1,
+        "segments": 2,
+        "broadBlades": 0.28
+      },
+      "densityPerHectare": 10.4
+    },
+    {
+      "name": "woodland-shrubs",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 5,
+      "densityPerHectare": 2,
+      "seed": 81,
+      "region": [
+        -1250,
+        -1250,
+        1250,
+        1250
+      ],
+      "spacing": 2.5,
+      "scale": [
+        0.65,
+        1.35
+      ],
+      "habitat": "understory",
+      "layer": "understory",
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 6
+        },
+        {
+          "path": "river",
+          "distance": 11
+        }
+      ],
+      "params": {
+        "species": "hawthorn",
+        "habit": "shrub",
+        "height": 1.7,
+        "depth": 2,
+        "leafDensity": 0.5,
+        "snow": 0.55
+      },
+      "detail": {
+        "distance": 110,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "woodland-saplings",
+      "use": "vegetation.tree.broadleaf",
+      "range": "^2",
+      "variants": 4,
+      "densityPerHectare": 0.8,
+      "seed": 82,
+      "region": [
+        -1250,
+        -1250,
+        1250,
+        1250
+      ],
+      "spacing": 4,
+      "scale": [
+        0.55,
+        1.5
+      ],
+      "habitat": "understory",
+      "layer": "understory",
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 8
+        },
+        {
+          "path": "river",
+          "distance": 11
+        }
+      ],
+      "params": {
+        "species": "birch",
+        "height": 4,
+        "depth": 2,
+        "leafDensity": 0.8,
+        "snow": 0.8
+      },
+      "detail": {
+        "distance": 160,
+        "params": {
+          "depth": 3
+        }
+      }
+    },
+    {
+      "name": "connected-sward",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 6,
+      "count": 24000,
+      "seed": 83,
+      "region": [
+        -400,
+        -820,
+        400,
+        820
+      ],
+      "spacing": 2.5,
+      "scale": [
+        1,
+        1
+      ],
+      "habitat": "grass",
+      "layer": "ground",
+      "distribution": "cover",
+      "within": {
+        "path": "main",
+        "distance": 42
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 4.4
+        },
+        {
+          "path": "river",
+          "distance": 12
+        }
+      ],
+      "params": {
+        "kind": "wild",
+        "radius": 1.5,
+        "density": 0.22,
+        "flowers": 0.3,
+        "winterCover": 0.8,
+        "segments": 2,
+        "broadBlades": 0.28
+      },
+      "edgeFade": 14
+    },
+    {
+      "name": "soft-track-margin",
+      "use": "vegetation.flowering-grass",
+      "range": "^3",
+      "variants": 5,
+      "count": 2800,
+      "seed": 84,
+      "region": [
+        -400,
+        -820,
+        400,
+        820
+      ],
+      "spacing": 1.3,
+      "distribution": "cover",
+      "layer": "ground",
+      "within": {
+        "path": "main",
+        "distance": 4.2
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 2.15
+        },
+        {
+          "path": "river",
+          "distance": 10
+        }
+      ],
+      "params": {
+        "kind": "rough",
+        "radius": 0.85,
+        "density": 0.22,
+        "flowers": 0.12,
+        "winterCover": 0.8,
+        "segments": 2,
+        "broadBlades": 0.38
+      }
+    },
+    {
+      "name": "arching-grass-fans",
+      "use": "vegetation.grass-tuft",
+      "range": "^1",
+      "variants": 7,
+      "count": 18000,
+      "seed": 148,
+      "region": [
+        -400,
+        -820,
+        400,
+        820
+      ],
+      "spacing": 2.1,
+      "layer": "ground",
+      "distribution": "cover",
+      "within": {
+        "path": "main",
+        "distance": 42
+      },
+      "avoid": [
+        {
+          "path": "main",
+          "distance": 3.8
+        },
+        {
+          "path": "river",
+          "distance": 12
+        }
+      ],
+      "params": {
+        "radius": 1.2,
+        "density": 1,
+        "height": 0.65,
+        "winterCover": 0.25
+      },
+      "edgeFade": 14,
+      "density": {
+        "threshold": -0.15,
+        "field": {
+          "op": "frequency",
+          "value": 0.07,
+          "source": {
+            "op": "noise",
+            "seed": 148
+          }
+        }
+      }
+    }
+  ],
+  "camera": {
+    "path": "main",
+    "distance": 6,
+    "offset": [
+      -32,
+      12,
+      12
+    ],
+    "lookAhead": -16,
+    "lookHeight": 1.8,
+    "fov": 48,
+    "follow": "pm1225"
+  },
+  "lakes": [
+    {
+      "name": "millpond",
+      "centre": [
+        -80,
+        -380
+      ],
+      "radius": 38,
+      "depth": 2.5
+    }
+  ],
+  "landUse": {
+    "seed": 3,
+    "fences": true,
+    "guidance": true,
+    "groundwater": {
+      "spread": 140,
+      "capillaryDepth": 12,
+      "ridgeResistance": 5,
+      "drainageWeight": 0.18
+    }
+  },
+  "groundCover": {
+    "detailNear": 16,
+    "detailFar": 95
+  }
+}

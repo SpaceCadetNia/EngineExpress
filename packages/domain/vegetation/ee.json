@@ -1,0 +1,84 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/vegetation",
+  "layer": 2,
+  "group": "domain",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Vegetation generators. Trees grown from branching rules with named seeds; species, flowering grass, and season keys so foliage changes through the year.",
+  "dependsOn": [
+    "@ee/math",
+    "@ee/random",
+    "@ee/noise",
+    "@ee/mesh",
+    "@ee/material",
+    "@ee/asset"
+  ],
+  "contracts": [],
+  "implementations": [
+    {
+      "id": "vegetation.tree.winter-broadleaf",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/broadleaf.ts",
+      "export": "winterBroadleaf",
+      "status": "available"
+    },
+    {
+      "id": "vegetation.tree.snow-conifer",
+      "contract": "asset.descriptor",
+      "version": "2.1.0",
+      "module": "src/conifer.ts",
+      "export": "snowConifer",
+      "status": "available"
+    },
+    {
+      "id": "vegetation.tree.broadleaf",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/seasonal-broadleaf.ts",
+      "export": "broadleaf",
+      "status": "available"
+    },
+    {
+      "id": "vegetation.flowering-grass",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/flowering-grass.ts",
+      "export": "floweringGrass",
+      "status": "available"
+    },
+    {
+      "id": "vegetation.tree.broadleaf",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/woodland-broadleaf.ts",
+      "export": "broadleafV2",
+      "status": "candidate"
+    },
+    {
+      "id": "vegetation.flowering-grass",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/sward.ts",
+      "export": "floweringGrassV2",
+      "status": "candidate"
+    },
+    {
+      "id": "vegetation.flowering-grass",
+      "contract": "asset.descriptor",
+      "version": "3.0.0",
+      "module": "src/mixed-sward.ts",
+      "export": "floweringGrassV3",
+      "status": "candidate"
+    },
+    {
+      "id": "vegetation.grass-tuft",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/grass-tuft.ts",
+      "export": "grassTuft",
+      "status": "candidate"
+    }
+  ]
+}

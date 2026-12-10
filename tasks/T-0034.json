@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0034",
+  "title": "Near-field grass masses with self-contrast and overlapping silhouettes",
+  "status": "in-review",
+  "kind": "asset",
+  "scope": [
+    "@ee/vegetation",
+    "@ee/catalog",
+    "@ee/backend-webgpu",
+    "scenes/summer-cover.scene.json",
+    "scenes/pastoral-dale.scene.json",
+    "scenes/seasons-run.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.summer-cover/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Create a procedural tuft family of broad arching blades organized into coherent darker masses. Layer these selectively over a quieter field so foreground overlap and local contrast replace uniform line density; retain distance merging.",
+  "acceptance": [
+    "Tufts have broad tapered arching silhouettes and darker connected bases",
+    "Rooted pieces and seasonal keys work with shared ground seating and distance transition",
+    "Seeded patch placement avoids track gauge and legacy assets remain available",
+    "Verify conformance and inspect software renders"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "118 tests, asset conformance and TypeScript pass. Software summer study, main pastoral landscape and winter seasonal regression inspected. Final study in out/renders/grass-fans-final; main landscape capture precedes the final small clearance increase for broad fans. Independent visual review requested in RR-0032.",
+    "Broad fans use named seed streams, rooted season keys and face-dependent upper/underside contrast. Fine grass density reduced; broad fans reserve 3.8m root clearance from track, with separate narrow fine-grass verge.",
+    "All broadleaf scene groups now choose fine leaf geometry near the viewer, retaining coarse crowns in the distance. Legacy assets preserved."
+  ]
+}

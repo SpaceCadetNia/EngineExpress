@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0019",
+  "title": "Pennine valley features: drystone walls (river and pond done)",
+  "status": "open",
+  "kind": "asset",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "Done 2026-12-08: valley shaper, river channel with a water ribbon, a mill pond (lakes). Still to do from the KWVR references: drystone walls following the land and dividing fields (swept along ground paths, coping stones, gaps, moss in the spring/summer keys), and reeds and season-keyed bank plants along the river.",
+  "acceptance": [
+    "Walls follow the ground and break into fields; a scene can draw them from a path list",
+    "Reeds along the river and pond banks change with the seasons",
+    "Walls conform as an asset and appear in seasons-run"
+  ],
+  "created": "2026-12-08"
+}

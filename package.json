@@ -1,0 +1,27 @@
+{
+  "name": "engine-express",
+  "private": true,
+  "type": "module",
+  "description": "Algorithmic asset builder libraries, scene assembly and backends. Contributions by any agent.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "ee": "node ee.mjs",
+    "link": "node ee.mjs link",
+    "check": "node ee.mjs check",
+    "test": "node ee.mjs test",
+    "conformance": "node ee.mjs conformance",
+    "serve": "node ee.mjs serve",
+    "typecheck": "tsc -p tsconfig.json",
+    "verify": "node ee.mjs verify",
+    "render:setup": "PLAYWRIGHT_BROWSERS_PATH=.cache/browsers playwright install chromium --only-shell",
+    "build:pages": "node scripts/build-pages.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "^5.9.0",
+    "playwright": "1.65.2"
+  },
+  "license": "MIT"
+}

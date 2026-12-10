@@ -1,0 +1,20 @@
+{
+  "name": "@ee/rollingstock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Parametric rolling stock: a 4-6-0 tender engine, a six-wheeled tender, spoked wheels.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/random": "workspace:*",
+    "@ee/noise": "workspace:*",
+    "@ee/mesh": "workspace:*",
+    "@ee/material": "workspace:*",
+    "@ee/asset": "workspace:*",
+    "@ee/lettering": "workspace:*"
+  },
+  "license": "MIT"
+}

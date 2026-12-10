@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0024",
+  "title": "Terrain-derived contour guidance and inspectable topographic map",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene",
+    "@ee/bench",
+    "@ee/cli",
+    "@ee/catalog",
+    "schemas/scene.schema.json",
+    "scenes/pastoral-dale.scene.json",
+    "README.md",
+    "reviews/",
+    "rubrics/pastoral-landscape.md"
+  ],
+  "needsGpu": false,
+  "description": "Derive invisible terrain guidance from elevation, slope, drainage and geological contacts; guide foliage and show topography, geology and territorial boundaries in a CPU browser map.",
+  "acceptance": [
+    "Contours follow terrain elevations",
+    "Drainage runs downhill and planting follows contour belts and sheltered gullies",
+    "Topographic view renders without WebGPU",
+    "Tests, types and software scene captures pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Added deterministic priority-flood drainage, basin spill levels, catchment divides, contour/slope guidance, water geometry, and Canvas2D topographic view; standalone topographic layer toggles verified with WebGPU disabled.",
+    "Final evidence: out/renders/groundwater-final-suite.json (seven verified captures; maps with WebGPU disabled, 3D through CPU SwiftShader; no browser warnings/errors). CPU tests, conformance and TypeScript pass. Independent visual review pending."
+  ]
+}

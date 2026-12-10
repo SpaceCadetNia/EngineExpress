@@ -1,0 +1,17 @@
+# dependencies and links made by `ee link`
+node_modules/
+# derived output: regenerable from source and recipes, never committed (see ARCHITECTURE.md, "Blobs")
+.cache/
+out/
+.renders/
+# local-only material
+reference/
+refs/
+.DS_Store
+# local Python environments
+.venv/
+# scratch output and local configuration are never part of the shareable mirror
+tmp/
+.env
+.env.*
+!.env.example

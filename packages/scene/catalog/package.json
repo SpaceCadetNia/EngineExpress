@@ -1,0 +1,21 @@
+{
+  "name": "@ee/catalog",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The standard catalog of every asset, atmosphere model and terrain surface in the repository.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/scene": "workspace:*",
+    "@ee/atmosphere": "workspace:*",
+    "@ee/terrain": "workspace:*",
+    "@ee/vegetation": "workspace:*",
+    "@ee/railway": "workspace:*",
+    "@ee/rollingstock": "workspace:*",
+    "@ee/asset": "workspace:*",
+    "@ee/mesh": "workspace:*"
+  },
+  "license": "MIT"
+}

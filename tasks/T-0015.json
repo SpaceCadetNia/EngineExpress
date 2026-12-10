@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0015",
+  "title": "Trucks that turn on curves, and Walschaerts valve gear",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/asset",
+    "@ee/rollingstock",
+    "@ee/motion",
+    "@ee/scene"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "Vehicles are seated by two pivots, but their leading, trailing and tender trucks are fixed to the body. Add a part motion for trucks that takes the track's yaw at the truck centre (needs the path, so evaluated in @ee/motion), and model Walschaerts valve gear (eccentric crank, eccentric rod, expansion link, radius rod, combination lever) as further data-defined motions.",
+  "acceptance": [
+    "Trucks follow the rails on a 150 m curve with no wheel more than 3 cm off",
+    "Valve gear moves correctly with the wheels at any distance (tested like the rods)",
+    "Hall and Berkshire both use it; recipes re-locked and reviewed"
+  ],
+  "created": "2026-12-07"
+}

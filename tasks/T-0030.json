@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0030",
+  "title": "Winter-remaster appearance targets and backlog refinement",
+  "status": "in-review",
+  "kind": "docs",
+  "scope": [
+    "FEATURE_BACKLOG.md"
+  ],
+  "needsGpu": false,
+  "description": "Compare the supplied original and remastered winter images, refine existing material/detail targets and add missing snow, coal, livery and bare-tree targets without treating the remaster as mechanical evidence.",
+  "acceptance": [
+    "Visible improvements are separated from unverified details",
+    "New targets avoid duplicating existing backlog items",
+    "Suggested next work and matched-resolution comparison criteria are recorded"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Added winter-remaster comparison with visible evidence, refined E04/E05 and four new targets: E08 coal, E09 livery typography, T09 depth-based winter cover, V11 bare-tree architecture. Backlog now has 60 unique feature IDs. Repository gates pass; no runtime changes."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@ee/atmosphere",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Time of day and weather: sun, sky, ambient light and fog from one state, with WGSL twins.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/material": "workspace:*"
+  },
+  "license": "MIT"
+}

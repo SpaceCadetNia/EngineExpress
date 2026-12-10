@@ -1,0 +1,19 @@
+{
+  "$schema": "../../../schemas/review-request.schema.json",
+  "id": "RR-0027",
+  "subject": {
+    "kind": "implementation",
+    "id": "scene.pastoral-dale",
+    "version": "4.0.0"
+  },
+  "rubric": "rubrics/pastoral-landscape.md",
+  "evidence": {
+    "conformance": "out/woodland-verify.log",
+    "metrics": "out/renders/woodland-suite.json",
+    "references": [
+      "reference/scenes/"
+    ]
+  },
+  "requestedBy": "codex",
+  "created": "2026-12-09"
+}

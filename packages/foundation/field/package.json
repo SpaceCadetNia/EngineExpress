@@ -1,0 +1,16 @@
+{
+  "name": "@ee/field",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Composable scalar fields and the JSON field-spec builder.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/random": "workspace:*",
+    "@ee/noise": "workspace:*"
+  },
+  "license": "MIT"
+}

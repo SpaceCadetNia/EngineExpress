@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0007",
+  "title": "First backend: raw WebGPU drawing SceneData",
+  "status": "done",
+  "kind": "implementation",
+  "scope": [
+    "packages/backend/backend-webgpu"
+  ],
+  "needsGpu": true,
+  "dependsOnTasks": [
+    "T-0001",
+    "T-0003"
+  ],
+  "description": "First layer-4 package. Converts MeshData into three.js geometry and a basic material, and hosts the bench scene (camera rigs, one sun, neutral ground). three.js is pinned and allowed here only.",
+  "acceptance": [
+    "Bench renders a MeshData from @ee/mesh tests through this backend",
+    "No three.js import appears below layer 4 (ee check)",
+    "Backend has no knowledge of any domain package"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Decided against three.js for now: @ee/backend-webgpu is raw WebGPU with no dependencies (shadow map, 4x MSAA, the atmosphere model's WGSL for sky and fog, pixel readback). A three.js backend can still be added as another layer-4 package."
+  ],
+  "updated": "2026-12-06"
+}

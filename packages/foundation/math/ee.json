@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/math",
+  "layer": 0,
+  "group": "foundation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Scalar helpers (clamp, lerp, smoothstep, fract...) with WGSL semantics, and small tuple vectors.",
+  "dependsOn": [],
+  "contracts": [],
+  "implementations": []
+}

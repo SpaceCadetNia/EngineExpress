@@ -1,0 +1,8 @@
+// import nope from 'commented-out';
+/* import alsoNope from "block"; */
+import { a } from '@ee/random';
+import type { B } from './b.ts';
+export { c } from "./c.ts";
+import './side-effect.ts';
+const d = await import('node:fs');
+const url = 'https://example.com/path'; // keeps the string

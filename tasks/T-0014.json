@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0014",
+  "title": "Snow and weathering on rolling stock",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/rollingstock",
+    "recipes/"
+  ],
+  "needsGpu": false,
+  "priority": "low",
+  "description": "A standing engine in snow carries a dusting on its upper surfaces and grime low down. Vertex colour cannot turn green into white, so this needs either a snow material layer or overlay geometry, decided in a short design note in the task before coding.",
+  "acceptance": [
+    "A weathering parameter on the locomotive and tender (0 clean .. 1 heavy)",
+    "Snow dusting on roof, boiler top, tender coal and running plate",
+    "The Hall-like recipe re-locked and reviewed after the change"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "2026-12-07: lettering exists as geometry (@ee/lettering); snow dusting still needs the material-layer decision."
+  ],
+  "updated": "2026-12-07"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/recipe-lock.schema.json",
+  "recipe": "recipe.gwr-hall-like",
+  "recipeHash": "62f2e1c673dc1bc7",
+  "resolved": {
+    "engine": {
+      "ref": "rollingstock.steam-tender-loco-4-6-0",
+      "version": "2.0.0"
+    },
+    "tender": {
+      "ref": "rollingstock.tender-6w",
+      "version": "2.0.0"
+    }
+  }
+}

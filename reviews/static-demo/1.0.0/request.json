@@ -1,0 +1,7 @@
+{
+ "$schema":"../../../schemas/review-request.schema.json","id":"RR-0043",
+ "subject":{"kind":"implementation","id":"tooling.github-pages-demo","version":"1.0.0"},
+ "rubric":"rubrics/pastoral-landscape.md",
+ "evidence":{"conformance":"out/pages-verify.log","metrics":"out/pages-browser-check.json","references":["out/renders/pages-pastoral.png","out/renders/pages-topographic.png","out/github-mirror-summary.json"]},
+ "requestedBy":"codex","created":"2026-12-10"
+}

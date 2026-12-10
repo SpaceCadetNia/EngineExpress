@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0031",
+  "title": "Winter composition through selective snow concealment",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/railway",
+    "@ee/catalog",
+    "scenes/snowy-hall.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.snowy-hall/2.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Art-directed environment pass using broad coherent snow cover, irregular sleeper reveals and range haze. Preserve legacy track and frost scene; establish a versioned procedural candidate rather than adding detail everywhere.",
+  "acceptance": [
+    "Seeded snow conceals most sleepers with connected irregular reveals while rail heads remain clear",
+    "Existing legacy track output and pastoral frost scene remain available",
+    "Inspect matched software renders and pass repository verification"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "Matched 1280x720 software renders inspected. Initial excessive reveals reduced; final deposits predominantly conceal sleepers. 109 tests, conformance and TypeScript pass. Existing frost scene and legacy track preserved. Independent visual review pending.",
+    "Final capture after restoring legacy base rail tessellation was blocked by automatic approval-review usage failure. Prior software winter-refined image inspected; only rail sampling reverted after that capture, snow geometry unchanged.",
+    "Rendering approval recovered. Final winter capture completed at out/renders/winter-final/snowy-hall.png."
+  ]
+}

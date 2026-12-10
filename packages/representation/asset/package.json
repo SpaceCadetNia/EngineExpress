@@ -1,0 +1,17 @@
+{
+  "name": "@ee/asset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The asset descriptor contract (generator, part, recipe) and its universal conformance suite.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/random": "workspace:*",
+    "@ee/mesh": "workspace:*",
+    "@ee/material": "workspace:*",
+    "@ee/math": "workspace:*"
+  },
+  "license": "MIT"
+}

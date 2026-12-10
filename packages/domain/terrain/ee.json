@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/terrain",
+  "layer": 2,
+  "group": "domain",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "World-agnostic terrain: height queries from FieldSpecs, landform shapers (valleys, basins), corridor features (for railways, roads, canals, rivers), ground surfaces such as snow and seasonal pasture, water surfaces, and a grid mesher.",
+  "dependsOn": [
+    "@ee/math",
+    "@ee/random",
+    "@ee/noise",
+    "@ee/field",
+    "@ee/mesh",
+    "@ee/material",
+    "@ee/asset"
+  ],
+  "contracts": [
+    {
+      "id": "terrain.query",
+      "version": "1.0.0",
+      "source": "src/contract.ts",
+      "conformance": {
+        "module": "src/conformance.ts",
+        "export": "checkTerrainQuery"
+      }
+    },
+    {
+      "id": "terrain.surface",
+      "version": "1.1.0",
+      "source": "src/contract.ts",
+      "conformance": {
+        "module": "src/conformance.ts",
+        "export": "checkTerrainSurface"
+      }
+    }
+  ],
+  "implementations": [
+    {
+      "id": "terrain-query.field",
+      "contract": "terrain.query",
+      "version": "1.0.0",
+      "module": "src/impl/field-query.ts",
+      "export": "fieldQuery",
+      "status": "default"
+    },
+    {
+      "id": "surface.snow",
+      "contract": "terrain.surface",
+      "version": "1.0.0",
+      "module": "src/impl/snow.ts",
+      "export": "snow",
+      "status": "default"
+    },
+    {
+      "id": "surface.seasonal",
+      "contract": "terrain.surface",
+      "version": "1.0.0",
+      "module": "src/impl/seasonal.ts",
+      "export": "seasonal",
+      "status": "available"
+    },
+    {
+      "id": "terrain.patch",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/patch-asset.ts",
+      "export": "terrainPatch",
+      "status": "available"
+    },
+    {
+      "id": "terrain.water-ribbon",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/water.ts",
+      "export": "waterRibbon",
+      "status": "available"
+    },
+    {
+      "id": "surface.pastoral",
+      "contract": "terrain.surface",
+      "version": "1.0.0",
+      "module": "src/impl/pastoral.ts",
+      "export": "pastoral",
+      "status": "candidate"
+    }
+  ]
+}

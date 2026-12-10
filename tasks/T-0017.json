@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0017",
+  "title": "Rolling model: more vehicles and better physics",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/motion",
+    "@ee/scene"
+  ],
+  "needsGpu": false,
+  "priority": "low",
+  "description": "The rolling model treats a train as one mass. Next: per-vehicle masses and resistance, curve resistance, wheel-slip limit from adhesion, coupled trailing load (coaches), and timetable-style driver commands (stop at a point, wait, depart). Several trains on one path must not overlap.",
+  "acceptance": [
+    "Per-vehicle physical properties come from the vehicle assets",
+    "A train can stop at a named point and depart after a wait",
+    "Two trains on one path keep a minimum separation"
+  ],
+  "created": "2026-12-07"
+}

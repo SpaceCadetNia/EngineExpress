@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/field-spec.schema.json",
+  "title": "FieldSpec (field.spec@1)",
+  "description": "A scalar field described as data. Mirrors the FieldSpec type in @ee/field/src/spec.ts.",
+  "$ref": "#/$defs/spec",
+  "$defs": {
+    "vec2": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+    "octaves": {
+      "type": "object",
+      "required": ["op", "source", "octaves"],
+      "additionalProperties": false,
+      "properties": {
+        "op": { "enum": ["fbm", "ridged", "billow"] },
+        "source": { "$ref": "#/$defs/spec" },
+        "octaves": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "lacunarity": { "type": "number" },
+        "gain": { "type": "number" },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "spec": {
+      "oneOf": [
+        { "type": "object", "required": ["op", "value"], "additionalProperties": false, "properties": { "op": { "const": "constant" }, "value": { "type": "number" } } },
+        { "type": "object", "required": ["op", "seed"], "additionalProperties": false, "properties": { "op": { "const": "noise" }, "seed": { "type": "integer", "minimum": 0 }, "impl": { "type": "string" } } },
+        { "$ref": "#/$defs/octaves" },
+        { "type": "object", "required": ["op", "source", "value"], "additionalProperties": false, "properties": { "op": { "const": "frequency" }, "source": { "$ref": "#/$defs/spec" }, "value": { "type": "number" } } },
+        { "type": "object", "required": ["op", "source", "by"], "additionalProperties": false, "properties": { "op": { "const": "translate" }, "source": { "$ref": "#/$defs/spec" }, "by": { "$ref": "#/$defs/vec2" } } },
+        { "type": "object", "required": ["op", "inputs"], "additionalProperties": false, "properties": { "op": { "enum": ["add", "mul", "min", "max"] }, "inputs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/spec" } } } },
+        { "type": "object", "required": ["op", "source", "by"], "additionalProperties": false, "properties": { "op": { "const": "scale" }, "source": { "$ref": "#/$defs/spec" }, "by": { "type": "number" } } },
+        { "type": "object", "required": ["op", "source", "from", "to"], "additionalProperties": false, "properties": { "op": { "const": "remap" }, "source": { "$ref": "#/$defs/spec" }, "from": { "$ref": "#/$defs/vec2" }, "to": { "$ref": "#/$defs/vec2" } } },
+        { "type": "object", "required": ["op", "source", "min", "max"], "additionalProperties": false, "properties": { "op": { "const": "clamp" }, "source": { "$ref": "#/$defs/spec" }, "min": { "type": "number" }, "max": { "type": "number" } } },
+        { "type": "object", "required": ["op", "a", "b", "t"], "additionalProperties": false, "properties": { "op": { "const": "blend" }, "a": { "$ref": "#/$defs/spec" }, "b": { "$ref": "#/$defs/spec" }, "t": { "$ref": "#/$defs/spec" } } },
+        { "type": "object", "required": ["op", "source", "by", "amount"], "additionalProperties": false, "properties": { "op": { "const": "warp" }, "source": { "$ref": "#/$defs/spec" }, "by": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/spec" } }, "amount": { "type": "number" } } }
+      ]
+    }
+  }
+}

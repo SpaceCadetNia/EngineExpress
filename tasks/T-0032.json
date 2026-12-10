@@ -1,0 +1,34 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0032",
+  "title": "Summer ground cover with quiet distance and selective foreground overlap",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/scene",
+    "@ee/backend-webgpu",
+    "schemas/scene.schema.json",
+    "scenes/pastoral-dale.scene.json",
+    "scenes/seasons-run.scene.json",
+    "scenes/summer-cover.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.summer-cover/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Add an opt-in scene rule that smoothly merges grass geometry into its ground plane with viewing distance, shared by visible and shadow passes. Compose continuous ground cover with selective near-field overlap at track margins; keep the running rails clear.",
+  "acceptance": [
+    "Far grass resolves to the broad terrain color field without a hard ring",
+    "Main and shadow geometry use the same camera-based grass transition",
+    "Near grass softens track margins without invading the running gauge",
+    "Legacy asset known answers remain unchanged; CPU checks pass and render verification is attempted"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "118 tests, asset conformance and TypeScript pass. Software summer study, main pastoral landscape and winter seasonal regression inspected. Final study in out/renders/grass-fans-final; main landscape capture precedes the final small clearance increase for broad fans. Independent visual review requested in RR-0032.",
+    "Broad fans use named seed streams, rooted season keys and face-dependent upper/underside contrast. Fine grass density reduced; broad fans reserve 3.8m root clearance from track, with separate narrow fine-grass verge.",
+    "All broadleaf scene groups now choose fine leaf geometry near the viewer, retaining coarse crowns in the distance. Legacy assets preserved."
+  ]
+}

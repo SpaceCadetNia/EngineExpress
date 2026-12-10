@@ -1,0 +1,37 @@
+{
+  "$schema": "../schemas/recipe.schema.json",
+  "id": "recipe.pere-marquette-1225",
+  "name": "Pere Marquette 1225, 2-8-4 Berkshire with tender",
+  "version": "2.0.0",
+  "description": "Pere Marquette N-class Berkshire No. 1225 as built by Lima in 1941: 69 in drivers on 73 in centres, main rods to the third axle, four-wheel trailing truck under a wide firebox, big level boiler with a squat stack, round steam dome and a long shallow sand-dome casing lettered PERE MARQUETTE, air pumps on the pilot deck, white-striped running boards and white-walled wheels, coupled to a tender on two six-wheel trucks. Proportions from historic photographs and builder-style drawings of the class; built from parameters, not traced.",
+  "uses": {
+    "engine": {
+      "ref": "rollingstock.steam-tender-loco-2-8-4",
+      "range": "^2"
+    },
+    "tender": {
+      "ref": "rollingstock.tender-trucks",
+      "range": "^2"
+    }
+  },
+  "consist": [
+    {
+      "name": "engine",
+      "use": "engine",
+      "params": {
+        "number": "1225",
+        "roadName": "PERE MARQUETTE"
+      }
+    },
+    {
+      "name": "tender",
+      "use": "tender",
+      "seed": 7,
+      "params": {
+        "roadName": "PERE MARQUETTE",
+        "number": "1225"
+      },
+      "gap": 0.1
+    }
+  ]
+}

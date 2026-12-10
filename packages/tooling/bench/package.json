@@ -1,0 +1,18 @@
+{
+  "name": "@ee/bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser bench: renders a scene or a single asset with the WebGPU backend, interactively or for capture.",
+  "exports": {
+    ".": "./src/main.ts"
+  },
+  "dependencies": {
+    "@ee/scene": "workspace:*",
+    "@ee/catalog": "workspace:*",
+    "@ee/backend-webgpu": "workspace:*",
+    "@ee/mesh": "workspace:*",
+    "@ee/asset": "workspace:*"
+  },
+  "license": "MIT"
+}

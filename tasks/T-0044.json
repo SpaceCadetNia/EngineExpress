@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0044",
+  "title": "Describe terrain construction and dependencies in the project README",
+  "status": "in-review",
+  "kind": "docs",
+  "scope": [
+    "README.md",
+    "/Users/nvuong/source/github/EngineExpress/README.md",
+    "/Users/nvuong/source/github/EngineExpress/tasks/T-0044.json"
+  ],
+  "needsGpu": false,
+  "description": "Add a reader-facing summary of the procedural terrain pipeline and distinguish browser requirements, local tooling, optional verification dependencies and deployment requirements. Sync the documentation to the authorized GitHub mirror.",
+  "acceptance": [
+    "README summarizes deterministic landforms, hydrology, planting, infrastructure, seasons, snow and rendering",
+    "Dependency section matches package metadata and distinguishes optional tooling",
+    "Development and GitHub README copies match"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-10",
+  "notes": [
+    "README now starts with the procedural terrain summary and lists browser/hosting requirements, internal runtime packages, Node/npm, optional TypeScript and Playwright/Chromium tooling, launch-script utilities and GitHub publishing requirements. Versions checked against package.json, package-lock.json and the Pages workflow.",
+    "137 tests and conformance pass in out/readme-summary-verify.log. Development and authorized GitHub README copies match byte-for-byte; no code, publishing settings or Git history changed."
+  ]
+}

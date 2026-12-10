@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0018",
+  "title": "Leaf clusters: shapes and near-camera quality",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/vegetation"
+  ],
+  "needsGpu": true,
+  "priority": "normal",
+  "description": "Leaf clusters are flat irregular cards. Close to the camera they read as cut paper. Give clusters a few leaf-shaped lobes, slight cupping (two triangles folded), per-card colour gradients from the stem out, and a size/count trade-off by distance (needs tree LOD, T-0011). Keep per-card dithers so cards still drop one by one.",
+  "acceptance": [
+    "A tree seen from 8 m reads as foliage, not cards, at summer and autumn keys",
+    "Triangle budget per tree stays under 25k at default density",
+    "Season keys and dithers unchanged in meaning"
+  ],
+  "created": "2026-12-08"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0033",
+  "title": "Mixed grass widths and varied canopy heights",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/vegetation",
+    "@ee/catalog",
+    "scenes/summer-cover.scene.json",
+    "scenes/pastoral-dale.scene.json",
+    "scenes/seasons-run.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.summer-cover/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Introduce a versioned sward with seeded broad-blade variations, preserve previous assets, and diversify scene canopy heights with smaller trees and saplings.",
+  "acceptance": [
+    "Fine and broad grass coexist reproducibly without a density increase",
+    "Tree silhouettes have several height levels",
+    "Legacy grass known answers pass and new asset conforms",
+    "Inspect software-rendered output"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "118 tests, asset conformance and TypeScript pass. Software summer study, main pastoral landscape and winter seasonal regression inspected. Final study in out/renders/grass-fans-final; main landscape capture precedes the final small clearance increase for broad fans. Independent visual review requested in RR-0032.",
+    "Broad fans use named seed streams, rooted season keys and face-dependent upper/underside contrast. Fine grass density reduced; broad fans reserve 3.8m root clearance from track, with separate narrow fine-grass verge.",
+    "All broadleaf scene groups now choose fine leaf geometry near the viewer, retaining coarse crowns in the distance. Legacy assets preserved."
+  ]
+}

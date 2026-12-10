@@ -1,0 +1,40 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/scene",
+  "layer": 3,
+  "group": "scene",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Scene assembly from data: the Catalog interface with version ranges, recipes resolved against lockfiles, and buildScene (SceneSpec -> SceneData of meshes, instances, atmosphere, camera).",
+  "dependsOn": [
+    "@ee/math",
+    "@ee/random",
+    "@ee/field",
+    "@ee/mesh",
+    "@ee/material",
+    "@ee/asset",
+    "@ee/terrain",
+    "@ee/atmosphere",
+    "@ee/motion"
+  ],
+  "contracts": [
+    {
+      "id": "scene.spec",
+      "version": "1.0.0",
+      "source": "src/scene.ts",
+      "schema": "../../../schemas/scene.schema.json"
+    },
+    {
+      "id": "scene.data",
+      "version": "1.0.0",
+      "source": "src/scene.ts"
+    },
+    {
+      "id": "scene.recipe",
+      "version": "1.0.0",
+      "source": "src/recipe.ts",
+      "schema": "../../../schemas/recipe.schema.json"
+    }
+  ],
+  "implementations": []
+}

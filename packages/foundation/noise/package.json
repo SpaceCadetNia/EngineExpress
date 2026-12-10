@@ -1,0 +1,14 @@
+{
+  "name": "@ee/noise",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Noise method groups (noise2d) with contracts, conformance suites and competing implementations.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/random": "workspace:*"
+  },
+  "license": "MIT"
+}

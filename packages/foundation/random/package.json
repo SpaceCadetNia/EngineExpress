@@ -1,0 +1,12 @@
+{
+  "name": "@ee/random",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GPU-portable integer hashing, seed derivation, seeded random streams, content identity.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

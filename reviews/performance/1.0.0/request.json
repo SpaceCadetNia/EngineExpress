@@ -1,0 +1,7 @@
+{
+ "$schema":"../../../schemas/review-request.schema.json","id":"RR-0040",
+ "subject":{"kind":"implementation","id":"backend.webgpu-performance","version":"1.0.0"},
+ "rubric":"rubrics/pastoral-landscape.md",
+ "evidence":{"conformance":"out/performance-verify.log","metrics":"out/renders/performance-summer/pastoral-dale.json","references":["out/performance-browser-check.json","out/renders/performance-paused.png","out/renders/performance-summer/pastoral-dale.png","out/renders/performance-winter/pastoral-dale.png","out/renders/pastoral-snow-summer/pastoral-dale.json"]},
+ "requestedBy":"codex","created":"2026-12-09"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/atmosphere",
+  "layer": 2,
+  "group": "domain",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Atmosphere as one state per hour and weather: sun direction and colour, sky, ambient and fog, with sun-path and weather presets as data and WGSL twins for GPUs.",
+  "dependsOn": ["@ee/math", "@ee/material"],
+  "contracts": [
+    { "id": "atmosphere.model", "version": "1.0.0", "source": "src/contract.ts", "conformance": { "module": "src/conformance.ts", "export": "checkAtmosphere" } }
+  ],
+  "implementations": [
+    { "id": "atmosphere.analytic", "contract": "atmosphere.model", "version": "1.0.0", "module": "src/impl/analytic.ts", "export": "analytic", "status": "default" }
+  ]
+}

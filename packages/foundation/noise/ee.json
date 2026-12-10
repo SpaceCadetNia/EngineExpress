@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/noise",
+  "layer": 0,
+  "group": "foundation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Coherent noise as method groups. Each group has one contract, a conformance suite and competing implementations.",
+  "dependsOn": ["@ee/random"],
+  "contracts": [
+    {
+      "id": "noise.noise2d",
+      "version": "1.0.0",
+      "source": "src/contract.ts",
+      "conformance": { "module": "src/conformance.ts", "export": "checkNoise2D" }
+    }
+  ],
+  "implementations": [
+    { "id": "noise2d.simplex", "contract": "noise.noise2d", "version": "1.0.0", "module": "src/impl/simplex.ts", "export": "simplexNoise2D", "status": "default" },
+    { "id": "noise2d.perlin", "contract": "noise.noise2d", "version": "1.0.0", "module": "src/impl/perlin.ts", "export": "perlinNoise2D", "status": "available" },
+    { "id": "noise2d.value", "contract": "noise.noise2d", "version": "1.0.0", "module": "src/impl/value.ts", "export": "valueNoise2D", "status": "available" }
+  ]
+}

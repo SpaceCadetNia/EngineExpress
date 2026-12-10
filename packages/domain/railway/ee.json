@@ -1,0 +1,44 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/railway",
+  "layer": 2,
+  "group": "domain",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Permanent way and lineside parts built along any path: bullhead track with chairs, sleepers, ballast and lying snow; telegraph lines.",
+  "dependsOn": [
+    "@ee/math",
+    "@ee/random",
+    "@ee/noise",
+    "@ee/mesh",
+    "@ee/material",
+    "@ee/asset"
+  ],
+  "contracts": [],
+  "implementations": [
+    {
+      "id": "railway.track",
+      "contract": "asset.descriptor",
+      "version": "1.1.0",
+      "module": "src/track.ts",
+      "export": "track",
+      "status": "available"
+    },
+    {
+      "id": "railway.telegraph-line",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/telegraph.ts",
+      "export": "telegraphLine",
+      "status": "available"
+    },
+    {
+      "id": "railway.track",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/track-snow.ts",
+      "export": "trackSnow",
+      "status": "candidate"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@ee/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The ee command: gates, tests, conformance and protocol tooling for agents and CI.",
+  "bin": {
+    "ee": "./src/main.ts"
+  },
+  "dependencies": {
+    "@ee/scene": "workspace:*",
+    "@ee/catalog": "workspace:*"
+  },
+  "license": "MIT"
+}

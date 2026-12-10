@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../schemas/review-request.schema.json",
+  "id": "RR-0028",
+  "subject": {
+    "kind": "implementation",
+    "id": "bench.presentation",
+    "version": "1.0.0"
+  },
+  "rubric": "reviews/bench.presentation/1.0.0/rubric.md",
+  "evidence": {
+    "conformance": "out/presentation-verify.log",
+    "metrics": "out/renders/presentation-validation.json",
+    "references": [
+      "out/renders/presentation-loading.png",
+      "out/renders/presentation-minimap.png",
+      "out/renders/presentation-full-map.png"
+    ]
+  },
+  "requestedBy": "codex",
+  "created": "2026-12-09"
+}

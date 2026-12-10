@@ -1,0 +1,837 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/scene.schema.json",
+  "title": "Scene (scenes/<name>.scene.json), scene.spec@1",
+  "description": "Mirrors SceneSpec in @ee/scene/src/scene.ts. Field specs inside are checked loosely here and fully when built.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "environment",
+    "terrain",
+    "camera"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "v3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "fieldSpec": {
+      "type": "object",
+      "required": [
+        "op"
+      ]
+    },
+    "pathRef": {
+      "type": "object",
+      "required": [
+        "path",
+        "distance"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^scene\\.[a-z0-9-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "model",
+        "sunPath",
+        "weather",
+        "hour"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "sunPath": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "sunrise",
+                "sunset",
+                "noonElevationDeg",
+                "noonAzimuthDeg"
+              ]
+            }
+          ]
+        },
+        "weather": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "cloudCover",
+                "visibility",
+                "overcastTint",
+                "groundAlbedo"
+              ]
+            }
+          ]
+        },
+        "hour": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "seasons": {
+          "type": "object",
+          "description": "A year passing as the scene plays; replaces sunPath and weather while it plays.",
+          "required": [
+            "start",
+            "secondsPerYear",
+            "weather"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "year phase at t=0: 0 midwinter, .25 spring, .5 summer, .75 autumn"
+            },
+            "secondsPerYear": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "weather": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "cloudCover",
+                      "visibility",
+                      "overcastTint",
+                      "groundAlbedo"
+                    ]
+                  }
+                }
+              ]
+            },
+            "winterSun": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "sunrise",
+                    "sunset",
+                    "noonElevationDeg",
+                    "noonAzimuthDeg"
+                  ]
+                }
+              ]
+            },
+            "summerSun": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "sunrise",
+                    "sunset",
+                    "noonElevationDeg",
+                    "noonAzimuthDeg"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "terrain": {
+      "type": "object",
+      "required": [
+        "field",
+        "size",
+        "resolution",
+        "surface"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/fieldSpec"
+        },
+        "size": {
+          "type": "number",
+          "minimum": 1
+        },
+        "resolution": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 2048
+        },
+        "surface": {
+          "type": "object",
+          "required": [
+            "impl",
+            "params"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "impl": {
+              "type": "string"
+            },
+            "params": {
+              "type": "object"
+            }
+          }
+        },
+        "shapes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "valley",
+                  "basin"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "floorHalfWidth": {
+                "type": "number"
+              },
+              "shoulder": {
+                "type": "number"
+              },
+              "sink": {
+                "type": "number"
+              },
+              "roughness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "smoothing": {
+                "type": "number"
+              },
+              "centre": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "radius": {
+                "type": "number"
+              },
+              "depth": {
+                "type": "number"
+              },
+              "maxGrade": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "snowCover": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seed",
+            "depth",
+            "pillowScale",
+            "step"
+          ],
+          "properties": {
+            "seed": {
+              "type": "integer"
+            },
+            "depth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "pillowScale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "wind": {
+              "type": "number"
+            },
+            "step": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "edgeFade": {
+              "type": "number",
+              "minimum": 0
+            },
+            "region": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        }
+      }
+    },
+    "paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "points"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "points": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "smoothing": {
+            "type": "number",
+            "minimum": 0
+          },
+          "lift": {
+            "type": "number"
+          },
+          "maxGrade": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Steepest rise over run the path may have; cuttings and embankments take up the rest."
+          }
+        }
+      }
+    },
+    "corridors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "halfWidth",
+          "falloff"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "halfWidth": {
+            "type": "number",
+            "minimum": 0
+          },
+          "falloff": {
+            "type": "number",
+            "minimum": 0
+          },
+          "depth": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "use"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "params": {
+            "type": "object"
+          },
+          "pathParam": {
+            "type": "string"
+          },
+          "onPath": {
+            "type": "string"
+          },
+          "pathOffset": {
+            "type": "number"
+          },
+          "pathY": {
+            "enum": [
+              "path",
+              "ground"
+            ]
+          },
+          "at": {
+            "type": "object",
+            "required": [
+              "path",
+              "distance"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "distance": {
+                "type": "number"
+              },
+              "offset": {
+                "type": "number"
+              },
+              "flip": {
+                "type": "boolean"
+              }
+            }
+          },
+          "position": {
+            "$ref": "#/$defs/v3"
+          },
+          "rotation": {
+            "$ref": "#/$defs/v3"
+          },
+          "motion": {
+            "type": "object",
+            "required": [
+              "model",
+              "targetSpeed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "const": "rolling"
+              },
+              "preset": {
+                "enum": [
+                  "berkshire",
+                  "hall"
+                ]
+              },
+              "rolling": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "mass": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "tractiveEffort": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "power": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "davis": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "brakeForce": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              "targetSpeed": {
+                "type": "number",
+                "minimum": 0
+              },
+              "throttle": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "startDelay": {
+                "type": "number",
+                "minimum": 0
+              },
+              "stopMargin": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "scatter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "use",
+          "variants",
+          "seed",
+          "region"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "variants": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "region": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "params": {
+            "type": "object"
+          },
+          "avoid": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/pathRef"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/pathRef"
+                }
+              }
+            ]
+          },
+          "within": {
+            "$ref": "#/$defs/pathRef"
+          },
+          "spacing": {
+            "type": "number",
+            "minimum": 0
+          },
+          "density": {
+            "type": "object",
+            "required": [
+              "field",
+              "threshold"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "$ref": "#/$defs/fieldSpec"
+              },
+              "threshold": {
+                "type": "number"
+              }
+            }
+          },
+          "scale": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "side": {
+            "enum": [
+              "left",
+              "right"
+            ],
+            "description": "with within or avoid: keep to one side of that path"
+          },
+          "habitat": {
+            "enum": [
+              "woodland",
+              "edge",
+              "pasture",
+              "grass",
+              "understory"
+            ]
+          },
+          "densityPerHectare": {
+            "type": "number",
+            "minimum": 0
+          },
+          "layer": {
+            "enum": [
+              "canopy",
+              "understory",
+              "ground"
+            ]
+          },
+          "distribution": {
+            "enum": [
+              "random",
+              "cover"
+            ]
+          },
+          "edgeFade": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "detail": {
+            "type": "object",
+            "required": [
+              "distance",
+              "params"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "distance": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "params": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "count"
+            ]
+          },
+          {
+            "required": [
+              "densityPerHectare"
+            ]
+          }
+        ]
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "fov"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "fov": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 170
+        },
+        "near": {
+          "type": "number"
+        },
+        "far": {
+          "type": "number"
+        },
+        "position": {
+          "$ref": "#/$defs/v3"
+        },
+        "target": {
+          "$ref": "#/$defs/v3"
+        },
+        "path": {
+          "type": "string"
+        },
+        "distance": {
+          "type": "number"
+        },
+        "offset": {
+          "$ref": "#/$defs/v3"
+        },
+        "lookAhead": {
+          "type": "number"
+        },
+        "lookHeight": {
+          "type": "number"
+        },
+        "follow": {
+          "type": "string",
+          "description": "object name of a train; the camera travels with it"
+        }
+      }
+    },
+    "lakes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "centre",
+          "radius",
+          "depth"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "centre": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "radius": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "depth": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "landUse": {
+      "type": "object",
+      "required": [
+        "seed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fences": {
+          "type": "boolean"
+        },
+        "guidance": {
+          "type": "boolean"
+        },
+        "groundwater": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spread": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "capillaryDepth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "ridgeResistance": {
+              "type": "number",
+              "minimum": 0
+            },
+            "drainageWeight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "groundCover": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "detailNear",
+        "detailFar"
+      ],
+      "properties": {
+        "detailNear": {
+          "type": "number",
+          "minimum": 0
+        },
+        "detailFar": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    }
+  }
+}

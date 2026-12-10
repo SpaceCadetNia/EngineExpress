@@ -1,0 +1,19 @@
+{
+  "name": "@ee/railway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Railway parts: track along any path, lineside telegraph lines, path helpers.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/random": "workspace:*",
+    "@ee/noise": "workspace:*",
+    "@ee/mesh": "workspace:*",
+    "@ee/material": "workspace:*",
+    "@ee/asset": "workspace:*"
+  },
+  "license": "MIT"
+}

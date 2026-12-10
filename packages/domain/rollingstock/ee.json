@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/rollingstock",
+  "layer": 2,
+  "group": "domain",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Parametric rolling stock: every dimension a meaningful parameter, so one builder makes a class family and a recipe fixes one class.",
+  "dependsOn": [
+    "@ee/math",
+    "@ee/random",
+    "@ee/noise",
+    "@ee/mesh",
+    "@ee/material",
+    "@ee/asset",
+    "@ee/lettering"
+  ],
+  "contracts": [],
+  "implementations": [
+    {
+      "id": "rollingstock.wheel",
+      "contract": "asset.descriptor",
+      "version": "1.0.0",
+      "module": "src/wheel.ts",
+      "export": "wheel",
+      "status": "available"
+    },
+    {
+      "id": "rollingstock.steam-tender-loco-4-6-0",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/loco.ts",
+      "export": "steamLoco460",
+      "status": "available"
+    },
+    {
+      "id": "rollingstock.tender-6w",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/tender.ts",
+      "export": "tender6w",
+      "status": "available"
+    },
+    {
+      "id": "rollingstock.steam-tender-loco-2-8-4",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/berkshire.ts",
+      "export": "berkshire284",
+      "status": "available"
+    },
+    {
+      "id": "rollingstock.tender-trucks",
+      "contract": "asset.descriptor",
+      "version": "2.0.0",
+      "module": "src/tender-trucks.ts",
+      "export": "tenderTrucks",
+      "status": "available"
+    }
+  ]
+}

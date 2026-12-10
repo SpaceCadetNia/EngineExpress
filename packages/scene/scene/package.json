@@ -1,0 +1,22 @@
+{
+  "name": "@ee/scene",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scene assembly: catalogs, recipes with lockfiles, and SceneSpec -> SceneData.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/random": "workspace:*",
+    "@ee/field": "workspace:*",
+    "@ee/mesh": "workspace:*",
+    "@ee/material": "workspace:*",
+    "@ee/asset": "workspace:*",
+    "@ee/terrain": "workspace:*",
+    "@ee/atmosphere": "workspace:*",
+    "@ee/motion": "workspace:*"
+  },
+  "license": "MIT"
+}

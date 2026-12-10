@@ -1,0 +1,15 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/cli",
+  "layer": 5,
+  "group": "tooling",
+  "environment": "node",
+  "stability": "experimental",
+  "purpose": "The ee command line: automatic gates (manifests, layering, blobs, protocol), tests, conformance runs and task listing. Also locks recipes against the standard catalog.",
+  "dependsOn": [
+    "@ee/scene",
+    "@ee/catalog"
+  ],
+  "contracts": [],
+  "implementations": []
+}

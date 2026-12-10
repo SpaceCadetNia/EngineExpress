@@ -1,0 +1,15 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "id": "scene.woodland-ground-contact",
+  "version": "1.0.0",
+  "description": "A coarse curved ground grid deliberately exposes floating grass roots and mismatched shadow seating. Connected sward must follow the rendered terrain triangles.",
+  "environment": { "model": "atmosphere.analytic", "sunPath": "summer-north", "weather": "clear", "hour": 8, "seasons": { "start": 0.5, "secondsPerYear": 160, "weather": "clear-year" } },
+  "terrain": {
+    "size": 80,
+    "resolution": 12,
+    "field": { "op": "scale", "by": 12, "source": { "op": "frequency", "value": 0.035, "source": { "op": "noise", "seed": 29 } } },
+    "surface": { "impl": "surface.pastoral", "params": { "seed": 3 } }
+  },
+  "scatter": [{ "name": "slope-sward", "use": "vegetation.flowering-grass", "range": "^2", "variants": 4, "count": 600, "seed": 83, "region": [-32,-32,32,32], "spacing": 3.5, "distribution": "cover", "layer": "ground", "params": { "kind": "wild", "radius": 2, "density": 0.6, "flowers": 0.25, "winterCover": 0.8, "segments": 2 } }],
+  "camera": { "position": [-24,14,27], "target": [0,0,0], "fov": 48, "far": 300 }
+}

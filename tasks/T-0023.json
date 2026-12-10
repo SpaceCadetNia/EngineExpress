@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0023",
+  "title": "Reliable software browser rendering for agent verification",
+  "status": "in-review",
+  "kind": "tooling",
+  "scope": [
+    "@ee/backend-webgpu",
+    "@ee/bench",
+    "@ee/cli",
+    "package.json",
+    "README.md",
+    "package-lock.json"
+  ],
+  "needsGpu": false,
+  "description": "Make headless CPU-backed WebGPU captures diagnose device and validation failures, reject empty frames, clean up reliably, and support repeatable multiscale scene verification.",
+  "acceptance": [
+    "Software browser capture produces nonempty scene images",
+    "GPU errors fail verification with actionable diagnostics",
+    "Verification and type checking pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Pinned optional Playwright setup; software rendering via ANGLE/SwiftShader; device errors, blank-frame checks, bounded readback, auto fallback, reliable suite manifests and multiscale/season shot suite.",
+    "Validated: 82 CPU tests, conformance and TypeScript pass; five 1280x800 SwiftShader captures inspected, with correct season phases and no browser warnings/errors. Evidence: out/renders/pastoral-suite.json."
+  ]
+}

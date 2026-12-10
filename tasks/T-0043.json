@@ -1,0 +1,38 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0043",
+  "title": "Share the pastoral scene through GitHub Pages with MIT licensing",
+  "status": "in-review",
+  "kind": "tooling",
+  "scope": [
+    "@ee/cli",
+    "@ee/bench",
+    "scripts/",
+    ".github/",
+    "package.json",
+    "package-lock.json",
+    "packages/*/*/package.json",
+    "LICENSE",
+    "README.md",
+    ".gitignore",
+    "/Users/nvuong/source/github/EngineExpress",
+    "reviews/static-demo/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Build the existing pastoral scene as a static HTTPS-hosted demo that works at repository subpaths, add an opt-in Pages deployment workflow and MIT licensing, and mirror shareable source into the explicitly authorized GitHub checkout excluding references and local/generated artifacts. Preserve destination Git metadata; do not publish or push without a further user instruction.",
+  "acceptance": [
+    "A bare static site URL opens pastoral-dale without a local launch script",
+    "Module workers, recipes and scene/map navigation work at a GitHub Pages subpath",
+    "MIT license and source metadata are included",
+    "Authorized destination mirrors source without reference files, local dependencies or generated captures",
+    "Browser verification and repository checks pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-10",
+  "notes": [
+    "Static site build and real software-WebGPU browser verification passed at an /EngineExpress/ prefix: default pastoral scene, module worker, recipe/lock loading, map navigation, pause/resume and unsupported-browser handling. 137 tests, conformance and TypeScript pass.",
+    "MIT license added to root and all authored package metadata and included in the site artifact. Source mirrored to the explicitly authorized GitHub checkout, excluding references, caches, dependencies, scratch and generated output; destination Git metadata preserved and content hashes verified.",
+    "A GitHub Pages workflow is prepared for main pushes/manual runs. No commit, push, repository-setting change or public deployment was performed. Review requested in RR-0043."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0036",
+  "title": "Snow-highlighted winter branch surfaces",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "scenes/snow-pillows.scene.json",
+    "scenes/snowy-hall.scene.json",
+    "scenes/seasons-run.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.snow-pillows/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Enable existing rule-based branch snow pads and upward-face winter bark coloration in accumulated-snow scenes, preserving dark trunks and summer appearance.",
+  "acceptance": [
+    "Exposed upper branches carry white snow while trunks and undersides retain bark color",
+    "Snow is winter-only in year-cycle scenes",
+    "Inspect a software-rendered winter view and pass repository gates"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "121 tests, conformance and TypeScript pass in out/snow-pillows-verify.log and out/snow-pillows-types.log. Software winter accumulation and branch-snow renders inspected; summer regression confirms both ground and tree snow vanish. Review requested in RR-0035.",
+    "Snow depth field is deterministic and independent of mesh region; adjacent mesh edges and displaced normals are tested. Soil heights remain unchanged so vegetation is buried rather than raised. Track approaches constrain snow below rail heads; water is excluded.",
+    "The pastoral landscape remains frost-only. Snow pillows and year-cycle scenes use geometric winter cover. Snowfall simulation, weather history and adaptive large-map tessellation remain future work."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/catalog",
+  "layer": 3,
+  "group": "scene",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "The standard catalog: registers every asset, atmosphere model and terrain surface from the domain packages for scenes and recipes.",
+  "dependsOn": [
+    "@ee/scene",
+    "@ee/atmosphere",
+    "@ee/terrain",
+    "@ee/vegetation",
+    "@ee/railway",
+    "@ee/rollingstock",
+    "@ee/asset",
+    "@ee/mesh"
+  ],
+  "contracts": [],
+  "implementations": []
+}

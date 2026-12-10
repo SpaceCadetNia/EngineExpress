@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0004",
+  "title": "@ee/terrain: TerrainQuery, field sources, one shaper, a grid mesher",
+  "status": "done",
+  "kind": "contract",
+  "scope": [
+    "packages/domain/terrain"
+  ],
+  "needsGpu": false,
+  "dependsOnTasks": [
+    "T-0003"
+  ],
+  "description": "Demonstrator 2 (CPU part). Contracts: terrain.query (heightAt, normalAt, slopeAt over x/z) and terrain.mesher ((query, region, resolution) -> MeshData). Implementations: a FieldSpec-driven source, a terrace or thermal-erosion shaper, a regular-grid mesher with skirts. Terrain must not know about any particular world.",
+  "acceptance": [
+    "Conformance suite for terrain.query: normals agree with height gradients, determinism, continuity across chunk borders",
+    "Grid mesher output passes the mesh validator; neighbouring chunks share edge heights exactly",
+    "A terrain described entirely by a JSON FieldSpec builds and hashes stably"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Landed with the vertical slice: terrain.query@1 and terrain.surface@1 contracts with conformance, the field query, corridor feature, snow surface and grid mesher. Not yet: a shaper (terrace or erosion), now T-0013."
+  ],
+  "updated": "2026-12-06"
+}

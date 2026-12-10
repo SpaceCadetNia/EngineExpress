@@ -1,0 +1,12 @@
+{
+  "name": "@ee/material",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MaterialSpec: physically based materials as data, with sRGB helpers.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0002",
+  "title": "WGSL twins and GPU parity for random.hash and noise.noise2d",
+  "status": "open",
+  "kind": "implementation",
+  "scope": [
+    "@ee/random",
+    "@ee/noise",
+    "@ee/atmosphere",
+    "packages/tooling"
+  ],
+  "needsGpu": false,
+  "dependsOnTasks": [],
+  "description": "Add src/gpu/*.wgsl (as exported strings) for pcg, hash2/3/4, toUnit and the three noise2d implementations, and parity tests that run them in a compute shader and compare with the CPU versions. Hashes must match bit for bit; noise within 1e-6.",
+  "acceptance": [
+    "WGSL hash outputs reproduce the known-answer tables exactly",
+    "Noise parity within 1e-6 over 10,000 sample points per implementation",
+    "Parity tests skip cleanly (not fail) on machines without WebGPU, and say so"
+  ],
+  "created": "2026-12-06",
+  "notes": [
+    "Headless Chromium with software WebGPU works in cloud sandboxes, so parity tests can run anywhere `ee render` runs. The atmosphere WGSL twin (sky.wgsl.ts) should be covered too."
+  ],
+  "updated": "2026-12-06"
+}

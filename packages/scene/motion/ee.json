@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/motion",
+  "layer": 3,
+  "group": "scene",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Vehicles moving along paths: path sampling by distance, consists seated on curves and grades by their pivots, and a fixed-step rolling model (traction, Davis resistance, grade, braking, a simple driver).",
+  "dependsOn": ["@ee/math"],
+  "contracts": [],
+  "implementations": []
+}

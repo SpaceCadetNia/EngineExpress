@@ -1,0 +1,5 @@
+{
+ "$schema":"../schemas/task.schema.json","id":"T-0041","title":"Report actual submitted geometry in render CLI summaries","status":"open","kind":"tooling","scope":["@ee/cli"],"needsGpu":false,
+ "description":"The render JSON correctly records visibility.drawnTriangles and shadowTriangles, but the human-readable render summary still prints assembled scene.stats estimates. Prefer actual visibility values with a compatibility fallback so culling savings are clear.",
+ "acceptance":["CLI text agrees with actual submission metrics when available","Legacy metrics without visibility remain printable"],"created":"2026-12-09"
+}

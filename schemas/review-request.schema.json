@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/review-request.schema.json",
+  "title": "Review request (reviews/<subject>/<version>/request.json)",
+  "type": "object",
+  "required": ["id", "subject", "rubric", "evidence", "requestedBy", "created"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^RR-\\d{4}$" },
+    "subject": {
+      "type": "object",
+      "required": ["kind", "id", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["implementation", "generator", "part", "recipe"] },
+        "id": { "type": "string" },
+        "version": { "type": "string" },
+        "commit": { "type": "string" }
+      }
+    },
+    "rubric": { "type": "string", "description": "Path to the rubric, e.g. rubrics/noise2d.md" },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conformance": { "type": "string" },
+        "metrics": { "type": "string" },
+        "renderRequest": { "type": "string", "description": "Id of the render request whose shots are under review." },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "compareWith": { "type": "string", "description": "id@version of the current default, for head-to-head reviews." }
+      }
+    },
+    "requestedBy": { "type": "string" },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

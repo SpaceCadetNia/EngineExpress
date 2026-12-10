@@ -1,0 +1,15 @@
+{
+  "name": "@ee/backend-webgpu",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Raw WebGPU backend for SceneData: shadows, multisampling, atmosphere-driven sky and fog, pixel readback.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@ee/math": "workspace:*",
+    "@ee/scene": "workspace:*"
+  },
+  "license": "MIT"
+}

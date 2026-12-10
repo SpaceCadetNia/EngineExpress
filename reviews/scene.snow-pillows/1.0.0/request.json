@@ -1,0 +1,23 @@
+{
+  "$schema": "../../../schemas/review-request.schema.json",
+  "id": "RR-0035",
+  "subject": {
+    "kind": "implementation",
+    "id": "scene.snow-pillows",
+    "version": "1.0.0"
+  },
+  "rubric": "rubrics/pastoral-landscape.md",
+  "evidence": {
+    "conformance": "out/snow-pillows-verify.log",
+    "metrics": "out/renders/snow-pillows-trees/snow-pillows.json",
+    "references": [
+      "reference/scenes/Snowy Tracks and Approaching Locomotive.png",
+      "out/renders/snow-pillows/snow-pillows.png",
+      "out/renders/snow-pillows-trees/snow-pillows.png",
+      "out/renders/snow-pillows-summer/snow-pillows.png",
+      "out/renders/snow-pillows-cutting/snowy-hall.png"
+    ]
+  },
+  "requestedBy": "codex",
+  "created": "2026-12-09"
+}

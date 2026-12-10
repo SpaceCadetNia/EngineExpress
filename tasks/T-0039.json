@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0039",
+  "title": "Cache snow mesh heights when building large seasonal landscapes",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain"
+  ],
+  "needsGpu": false,
+  "description": "Compute the snow mesh height grid once, including a one-cell halo for shared normals, rather than repeatedly sampling expensive terrain queries for every normal. Preserve displaced positions, seasonal roots and tiled seams.",
+  "acceptance": [
+    "Snow positions and roots remain unchanged",
+    "Normals remain unit length and tile edges match",
+    "CPU checks pass and the pastoral integration can be rendered"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "Full verification and TypeScript pass in out/pastoral-snow-verify.log and out/pastoral-snow-types.log. Focused catalogue fixtures exclude unrelated full-size snow; bounded integration covers rail clearance, open river exclusion, summer keys and track snow.",
+    "Final winter software capture inspected: out/renders/pastoral-snow-winter-final/pastoral-dale.png; build 26.3 s and software frame 22.4 s. Full-map snow uses 12 m pillows and a 4 m mesh step; cached halo samples retain shared tile normals and soil-root positions.",
+    "The original launch command, initial summer phase and 160-second year are retained. Summer render regression completed and inspected: green fields, leafed trees and uncovered track return, with no snow layer visible. Independent visual review requested in RR-0037."
+  ]
+}

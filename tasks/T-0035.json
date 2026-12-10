@@ -1,0 +1,35 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0035",
+  "title": "Depth-based connected snow pillows and winter cover",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/terrain",
+    "@ee/scene",
+    "schemas/scene.schema.json",
+    "scenes/snowy-hall.scene.json",
+    "scenes/snow-pillows.scene.json",
+    "scenes/seasons-run.scene.json",
+    "README.md",
+    "FEATURE_BACKLOG.md",
+    "reviews/scene.snow-pillows/1.0.0"
+  ],
+  "needsGpu": true,
+  "description": "Build a reusable world-anchored depth field of overlapping rounded snow pillows, mesh it over existing soil, respect water and rail clearances, bury low vegetation naturally, and melt the blanket through seasonal keys. Preserve frost-only scenes and legacy assets.",
+  "acceptance": [
+    "Overlapping pillows merge into a continuous snow blanket with geometric thickness",
+    "Seeded depth is continuous across region boundaries and normals follow the displaced surface",
+    "Snow respects water and rail-head clearance and leaves vegetation rooted in soil",
+    "Winter seasonal cover vanishes in summer",
+    "CPU checks and software visual verification pass"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "notes": [
+    "121 tests, conformance and TypeScript pass in out/snow-pillows-verify.log and out/snow-pillows-types.log. Software winter accumulation and branch-snow renders inspected; summer regression confirms both ground and tree snow vanish. Review requested in RR-0035.",
+    "Snow depth field is deterministic and independent of mesh region; adjacent mesh edges and displaced normals are tested. Soil heights remain unchanged so vegetation is buried rather than raised. Track approaches constrain snow below rail heads; water is excluded.",
+    "The pastoral landscape remains frost-only. Snow pillows and year-cycle scenes use geometric winter cover. Snowfall simulation, weather history and adaptive large-map tessellation remain future work."
+  ]
+}

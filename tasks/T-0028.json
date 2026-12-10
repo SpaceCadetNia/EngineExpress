@@ -1,0 +1,32 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0028",
+  "title": "Loading progress and a live bottom-left topographic minimap",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/scene",
+    "@ee/bench",
+    "@ee/cli",
+    "README.md",
+    "reviews/"
+  ],
+  "needsGpu": false,
+  "description": "Show scene assembly progress without freezing the UI, add a bottom-left topographic minimap with train position, and preserve simulation time when switching full map views.",
+  "acceptance": [
+    "Loading progress is visible and updates during CPU generation",
+    "Bottom-left minimap shows live train position and heading",
+    "Full topo and landscape navigation preserve train time",
+    "Maps work without WebGPU and existing captures remain usable"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Added staged loading progress and a browser worker for CPU scene assembly; transfer buffers are deduplicated rather than copied. Generated browser imports resolve in both the page and module worker.",
+    "Added a frame-anchored bottom-left topographic minimap with live train-front position/heading. Clicking or pressing M opens the full map at the current simulation time; pause, seed and scene options survive map/landscape navigation.",
+    "Verified on the full pastoral scene: responsive loading heartbeat, actual progress stages, visible minimap, live map movement, pause/return state, and loading error display. A second browser check confirms frame anchoring in a taller viewport, map operation with WebGPU disabled, and keyboard-accessible layer toggles.",
+    "105 tests, conformance, TypeScript and repository gates pass. Evidence: out/renders/presentation-validation.json; presentation-loading.png, presentation-minimap.png, presentation-full-map.png."
+  ]
+}

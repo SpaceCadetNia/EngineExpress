@@ -1,0 +1,20 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0029",
+  "title": "Make the minimap a non-navigating position display",
+  "status": "in-review",
+  "kind": "improve",
+  "scope": [
+    "@ee/bench",
+    "README.md"
+  ],
+  "needsGpu": false,
+  "description": "Remove the minimap click-through that forces an expensive map/landscape reload.",
+  "acceptance": [
+    "Minimap has no navigation handler, button semantics or open-map prompt",
+    "Live train marker remains visible"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09"
+}

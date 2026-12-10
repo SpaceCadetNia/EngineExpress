@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0005",
+  "title": "noise.noise3d method group",
+  "status": "open",
+  "kind": "contract",
+  "scope": [
+    "@ee/noise"
+  ],
+  "needsGpu": false,
+  "priority": "normal",
+  "description": "Add contract noise.noise3d@1 mirroring noise2d (range, determinism, seeding, continuity, feature size about 1 unit), its conformance suite, and simplex and perlin implementations with known answers. Needed for clouds, volumes and 3D textures.",
+  "acceptance": [
+    "checkNoise3D conformance suite with a JSON report",
+    "Two implementations pass, with known-answer tests",
+    "ee conformance lists them"
+  ],
+  "created": "2026-12-06"
+}

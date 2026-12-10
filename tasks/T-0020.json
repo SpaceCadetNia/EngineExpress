@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0020",
+  "title": "Seasonal atmosphere: frost light, haze and clouds",
+  "status": "open",
+  "kind": "improve",
+  "scope": [
+    "@ee/atmosphere"
+  ],
+  "needsGpu": true,
+  "priority": "normal",
+  "description": "Midwinter in seasons-run reads too white and flat compared with the frosty morning reference (warm low sun on bare woods, cold blue shade). Add a warm/cool split to the analytic model (sun colour vs sky ambient by season), morning ground mist in winter and autumn, and simple cloud bands so skies are not empty gradients.",
+  "acceptance": [
+    "Midwinter frame has warm sunlit trunks and blue-grey shade",
+    "Autumn frame has a golden haze",
+    "Conformance and known answers updated with a version bump"
+  ],
+  "created": "2026-12-08"
+}

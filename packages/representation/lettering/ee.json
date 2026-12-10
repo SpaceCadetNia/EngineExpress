@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/lettering",
+  "layer": 1,
+  "group": "representation",
+  "environment": "portable",
+  "stability": "experimental",
+  "purpose": "Lettering without font files or textures: a single-stroke font defined as polylines, written into meshes as raised strips on any plane.",
+  "dependsOn": ["@ee/mesh"],
+  "contracts": [],
+  "implementations": []
+}

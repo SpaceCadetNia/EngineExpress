@@ -1,0 +1,61 @@
+{
+  "$schema": "../schemas/recipe.schema.json",
+  "id": "recipe.gwr-hall-like",
+  "name": "GWR Hall-like 4-6-0 with six-wheeled tender",
+  "version": "2.0.0",
+  "description": "A two-cylinder 4-6-0 in the manner of the GWR Hall class: 6 ft 0 in drivers on a 7 ft 0 in + 7 ft 9 in coupled wheelbase, coned boiler pitched at 8 ft 6 in, Belpaire firebox, copper-capped chimney, brass safety-valve bonnet, green livery with a red buffer beam, coupled to a Collett-style 4,000-gallon tender. A resemblance, not a replica: no numbers, names or crests.",
+  "uses": {
+    "engine": {
+      "ref": "rollingstock.steam-tender-loco-4-6-0",
+      "range": "^2"
+    },
+    "tender": {
+      "ref": "rollingstock.tender-6w",
+      "range": "^2"
+    }
+  },
+  "consist": [
+    {
+      "name": "engine",
+      "use": "engine",
+      "params": {
+        "drivingWheelDiameter": 1.829,
+        "bogieWheelDiameter": 0.965,
+        "bogieAxles": [
+          -0.85,
+          -2.98
+        ],
+        "drivingAxles": [
+          -4.66,
+          -6.79,
+          -9.15
+        ],
+        "drivenAxle": 1,
+        "spokes": 20,
+        "boilerPitch": 2.59,
+        "barrelLength": 4.52,
+        "barrelFrontRadius": 0.75,
+        "barrelRearRadius": 0.84,
+        "fireboxLength": 2.55,
+        "fireboxTop": 3.71,
+        "cabRoof": 4.0,
+        "crankAngle": 0.7
+      }
+    },
+    {
+      "name": "tender",
+      "use": "tender",
+      "seed": 4,
+      "params": {
+        "wheelDiameter": 1.257,
+        "axles": [
+          -1.2,
+          -3.49,
+          -5.78
+        ],
+        "length": 7.0
+      },
+      "gap": 0.15
+    }
+  ]
+}

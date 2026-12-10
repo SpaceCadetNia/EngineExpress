@@ -1,0 +1,19 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0012",
+  "title": "Native path spike: export SceneData to USDZ for RealityKit",
+  "status": "open",
+  "kind": "implementation",
+  "scope": [
+    "packages/backend"
+  ],
+  "needsGpu": false,
+  "priority": "low",
+  "description": "Prove the macOS and visionOS path. A layer-4 package that writes SceneData (meshes, instances as references, PreviewSurface materials from MaterialSpec) as USDA, packaged to USDZ. The export is derived data: written to out/, never committed.",
+  "acceptance": [
+    "out/snowy-hall.usdz opens in Quick Look on macOS showing the train, track and trees",
+    "Materials map baseColor, roughness and metalness",
+    "Instancing preserved (trees referenced, not duplicated)"
+  ],
+  "created": "2026-12-06"
+}

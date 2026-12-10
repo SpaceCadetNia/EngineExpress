@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/backend-webgpu",
+  "layer": 4,
+  "group": "backend",
+  "environment": "browser",
+  "stability": "experimental",
+  "purpose": "Draws SceneData with raw WebGPU (no engine): sun shadow map, 4x MSAA, the atmosphere model's own WGSL for sky and fog, canvas presentation and pixel capture.",
+  "dependsOn": ["@ee/math", "@ee/scene"],
+  "contracts": [],
+  "implementations": []
+}

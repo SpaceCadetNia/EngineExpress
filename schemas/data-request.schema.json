@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ee/data-request.schema.json",
+  "title": "Data request (data/requests/DR-NNNN.json)",
+  "description": "Asks for a specific piece of data that cannot reasonably be produced algorithmically (a particular texture, a lettering sheet, a sampled sound). A model fulfils it into data/<output>/ with a manifest. Requests are the exception: say why code cannot do it.",
+  "type": "object",
+  "required": ["id", "title", "kind", "consumer", "why", "spec", "requestedBy", "status", "created"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^DR-\\d{4}$" },
+    "title": { "type": "string", "minLength": 5 },
+    "kind": { "enum": ["texture", "image", "audio", "table", "geometry", "other"] },
+    "consumer": { "type": "string", "description": "Package or asset id that will use the data." },
+    "why": { "type": "string", "minLength": 40, "description": "Why it cannot be generated in code, and what was tried." },
+    "spec": {
+      "type": "object",
+      "description": "What exactly is needed: format, size, colour space, tiling, loudness... Free-form but specific.",
+      "additionalProperties": true
+    },
+    "references": { "type": "array", "items": { "type": "string" }, "description": "Descriptions of the look wanted. Never paths into reference/ for copying: data must be original." },
+    "requestedBy": { "type": "string" },
+    "status": { "enum": ["open", "fulfilled", "rejected"] },
+    "output": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Folder under data/ holding the result." },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

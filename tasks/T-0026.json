@@ -1,0 +1,25 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0026",
+  "title": "Reference-image visual feature backlog",
+  "status": "in-review",
+  "kind": "docs",
+  "scope": [
+    "FEATURE_BACKLOG.md",
+    "README.md"
+  ],
+  "needsGpu": false,
+  "description": "Catalog visual gaps against five supplied screenshots, separating observed results from inferred techniques and prioritizing reusable procedural features with acceptance criteria.",
+  "acceptance": [
+    "All five screenshots are represented",
+    "Feature priorities and observable completion criteria are documented",
+    "No unsupported claims about the reference project's implementation or animation"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-09",
+  "updated": "2026-12-09",
+  "notes": [
+    "Created FEATURE_BACKLOG.md with 56 unique prioritized feature IDs, screenshot evidence, acceptance criteria, delivery sequence and procedural/portability requirements. Added README link. Documentation checks and ee check pass; no runtime changes."
+  ]
+}

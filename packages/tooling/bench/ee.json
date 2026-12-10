@@ -1,0 +1,12 @@
+{
+  "$schema": "../../../schemas/package.schema.json",
+  "id": "@ee/bench",
+  "layer": 5,
+  "group": "tooling",
+  "environment": "browser",
+  "stability": "experimental",
+  "purpose": "The browser bench: builds a scene (or a one-asset stage) in the browser from the portable packages and renders it with the WebGPU backend, interactively or for headless capture.",
+  "dependsOn": ["@ee/scene", "@ee/catalog", "@ee/backend-webgpu", "@ee/mesh", "@ee/asset"],
+  "contracts": [],
+  "implementations": []
+}

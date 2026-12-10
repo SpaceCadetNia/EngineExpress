@@ -1,0 +1,277 @@
+{
+  "$schema": "../schemas/scene.schema.json",
+  "id": "scene.snowy-hall",
+  "version": "3.0.0",
+  "description": "Snow-covered wooded cutting: broad soft banks, selective sleeper reveals and an overcast distance veil.",
+  "environment": {
+    "model": "atmosphere.analytic",
+    "sunPath": "winter-north",
+    "weather": {
+      "cloudCover": 0.95,
+      "visibility": 950,
+      "overcastTint": "#d9dce2",
+      "groundAlbedo": 0.85
+    },
+    "hour": 11.2
+  },
+  "terrain": {
+    "size": 700,
+    "resolution": 280,
+    "field": {
+      "op": "add",
+      "inputs": [
+        {
+          "op": "scale",
+          "by": 22,
+          "source": {
+            "op": "fbm",
+            "octaves": 2,
+            "seed": 21,
+            "source": {
+              "op": "frequency",
+              "value": 0.0055,
+              "source": {
+                "op": "noise",
+                "seed": 21
+              }
+            }
+          }
+        },
+        {
+          "op": "scale",
+          "by": 0.55,
+          "source": {
+            "op": "fbm",
+            "octaves": 2,
+            "seed": 22,
+            "source": {
+              "op": "frequency",
+              "value": 0.03,
+              "source": {
+                "op": "noise",
+                "seed": 22
+              }
+            }
+          }
+        }
+      ]
+    },
+    "surface": {
+      "impl": "surface.snow",
+      "params": {
+        "seed": 3,
+        "coverage": 0.98,
+        "tufts": 0.12,
+        "holdSlope": 0.7
+      }
+    },
+    "snowCover": {
+      "seed": 118,
+      "depth": 0.75,
+      "pillowScale": 5,
+      "step": 1.25
+    }
+  },
+  "paths": {
+    "main": {
+      "points": [
+        [
+          -25,
+          -340
+        ],
+        [
+          -8,
+          -170
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          170
+        ],
+        [
+          35,
+          340
+        ]
+      ],
+      "smoothing": 90,
+      "maxGrade": 0.012
+    }
+  },
+  "corridors": [
+    {
+      "path": "main",
+      "halfWidth": 3,
+      "falloff": 12,
+      "depth": 0.66
+    }
+  ],
+  "objects": [
+    {
+      "name": "track",
+      "use": "railway.track",
+      "range": "^2",
+      "seed": 2,
+      "onPath": "main",
+      "pathParam": "path",
+      "pathY": "path",
+      "params": {
+        "snowDepth": 0.14
+      }
+    },
+    {
+      "name": "telegraph",
+      "use": "railway.telegraph-line",
+      "range": "^2",
+      "seed": 5,
+      "onPath": "main",
+      "pathParam": "path",
+      "pathOffset": 5.5,
+      "pathY": "ground",
+      "params": {
+        "offset": 0,
+        "spacing": 48,
+        "arms": 2
+      }
+    },
+    {
+      "name": "hall",
+      "use": "recipe.gwr-hall-like",
+      "at": {
+        "path": "main",
+        "distance": 330
+      }
+    }
+  ],
+  "scatter": [
+    {
+      "name": "lineside-trees",
+      "use": "vegetation.tree.winter-broadleaf",
+      "range": "^2",
+      "variants": 6,
+      "count": 240,
+      "seed": 31,
+      "region": [
+        -120,
+        -340,
+        120,
+        340
+      ],
+      "within": {
+        "path": "main",
+        "distance": 30
+      },
+      "avoid": {
+        "path": "main",
+        "distance": 7
+      },
+      "spacing": 3.6,
+      "scale": [
+        0.8,
+        1.3
+      ],
+      "params": {
+        "height": 11,
+        "depth": 4,
+        "spread": 1.15
+      }
+    },
+    {
+      "name": "woods",
+      "use": "vegetation.tree.winter-broadleaf",
+      "range": "^2",
+      "variants": 6,
+      "count": 200,
+      "seed": 32,
+      "region": [
+        -340,
+        -340,
+        340,
+        340
+      ],
+      "avoid": {
+        "path": "main",
+        "distance": 24
+      },
+      "spacing": 7,
+      "scale": [
+        0.8,
+        1.4
+      ],
+      "density": {
+        "threshold": -0.1,
+        "field": {
+          "op": "fbm",
+          "octaves": 3,
+          "seed": 7,
+          "source": {
+            "op": "frequency",
+            "value": 0.008,
+            "source": {
+              "op": "noise",
+              "seed": 7
+            }
+          }
+        }
+      },
+      "params": {
+        "height": 12,
+        "depth": 3,
+        "spread": 1.1
+      }
+    },
+    {
+      "name": "conifers",
+      "use": "vegetation.tree.snow-conifer",
+      "range": "^2",
+      "variants": 3,
+      "count": 70,
+      "seed": 33,
+      "region": [
+        -340,
+        -340,
+        340,
+        340
+      ],
+      "avoid": {
+        "path": "main",
+        "distance": 12
+      },
+      "spacing": 6,
+      "scale": [
+        0.7,
+        1.3
+      ],
+      "density": {
+        "threshold": 0.15,
+        "field": {
+          "op": "fbm",
+          "octaves": 3,
+          "seed": 8,
+          "source": {
+            "op": "frequency",
+            "value": 0.01,
+            "source": {
+              "op": "noise",
+              "seed": 8
+            }
+          }
+        }
+      }
+    }
+  ],
+  "camera": {
+    "path": "main",
+    "distance": 364,
+    "offset": [
+      1,
+      1.7,
+      0
+    ],
+    "lookAhead": -32,
+    "lookHeight": 2.1,
+    "fov": 24
+  }
+}
