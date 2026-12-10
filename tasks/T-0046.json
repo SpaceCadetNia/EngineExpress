@@ -1,0 +1,5 @@
+{
+ "$schema":"../schemas/task.schema.json","id":"T-0046","title":"Investigate cross-platform vegetation geometry fingerprint differences","status":"open","kind":"improve","scope":["@ee/vegetation","@ee/math","@ee/random","@ee/mesh"],"needsGpu":false,
+ "description":"Compare actual typed-array values for the legacy broadleaf at seed 7 between macOS/arm64 and Linux/x64, both Node 26.14.0. The Linux hash c0317084bb5592099e13b0aee96f9ec4a43e70a021ed4f26b144fa74c86fbbd1 differs from the frozen reference a577520988c2f9a93a579cd69eacd2541d12158b0401041e58f5742f51baa828. Determine whether differences are rounding or structural; do not replace frozen expectations or weaken checks merely to pass CI. Any generator output fix must follow implementation versioning rules.",
+ "acceptance":["Collect and compare per-array values on both architectures","Explain the first divergence and numeric/structural magnitude","Propose a versioned portability repair while retaining legacy reference checks"],"created":"2026-12-10"
+}

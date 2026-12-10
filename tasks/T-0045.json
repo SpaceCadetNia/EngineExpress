@@ -1,0 +1,30 @@
+{
+  "$schema": "../schemas/task.schema.json",
+  "id": "T-0045",
+  "title": "Match Pages release verification to the frozen snapshot reference environment",
+  "status": "in-review",
+  "kind": "tooling",
+  "scope": [
+    ".github/workflows/pages.yml",
+    "README.md",
+    "/Users/nvuong/source/github/EngineExpress/.github/workflows/pages.yml",
+    "/Users/nvuong/source/github/EngineExpress/README.md",
+    "/Users/nvuong/source/github/EngineExpress/tasks/T-0045.json",
+    "/Users/nvuong/source/github/EngineExpress/tasks/T-0046.json"
+  ],
+  "needsGpu": false,
+  "description": "The uploaded Pages workflow fails one frozen vegetation byte hash on Linux/x64 with Node 26.14.0, while local macOS/arm64 verification passes at the same Node version. Use the reference platform for release verification, pin Node, preserve every known answer and track cross-platform portability separately. Keep deployment on Linux.",
+  "acceptance": [
+    "All existing verification checks remain enabled with no changed frozen answers",
+    "Build environment explicitly matches the macOS/arm64 reference and Node 26.14.0",
+    "Prepare the fix in the authorized GitHub checkout and document that a pushed CI run is still required"
+  ],
+  "claimedBy": "codex",
+  "branch": "codex/terrain-landscape",
+  "created": "2026-12-10",
+  "notes": [
+    "Read the failed GitHub run 48638536702 directly: one legacy broadleaf byte fingerprint differs on Linux/x64; 136 of 137 tests pass. Runner and local Node versions are both 26.14.0. No known answers or generator outputs changed.",
+    "Pages verification now uses the macOS-26 ARM64 reference platform, pins Node 26.14.0 and logs/asserts runtime architecture. Ubuntu remains the deployment runner. All 137 local tests/conformance pass and the static build passes.",
+    "Fix prepared in the authorized GitHub checkout; no commit or push performed. A fresh GitHub run is required to confirm the hosted reference environment. Cross-platform numeric/structural diagnosis remains open in T-0046."
+  ]
+}

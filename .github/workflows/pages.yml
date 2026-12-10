@@ -17,12 +17,15 @@ jobs:
     permissions:
       contents: read
       pages: read
-    runs-on: ubuntu-latest
+    # Frozen geometry byte hashes use the macOS/ARM64 reference environment.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: '26'
+          node-version: '26.14.0'
+      - name: Confirm snapshot reference runtime
+        run: node -e "console.log(process.version, process.platform, process.arch); if (process.platform !== 'darwin' || process.arch !== 'arm64') process.exit(1)"
       - name: Link local packages
         run: node ee.mjs link
       - name: Verify source

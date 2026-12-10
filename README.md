@@ -55,7 +55,7 @@ development aids and are not needed by the shared site.
 | --- | --- | --- |
 | Browser | WebGPU, JavaScript modules, module workers and Canvas 2D; graphics acceleration enabled | Viewing the scene and maps |
 | Hosting | HTTPS static hosting, such as GitHub Pages; localhost also works during development | Loading browser modules and using WebGPU |
-| Node.js | 22.18 or newer; the Pages workflow uses Node 26 | Local tools, tests and static builds; visitors do not need it |
+| Node.js | 22.18 or newer; the Pages workflow pins Node 26.14.0 | Local tools, tests and static builds; visitors do not need it |
 | npm | Supplied with Node.js | Running npm scripts and installing optional development tools |
 | TypeScript | 5.9.3 in the lockfile | Optional `npm run typecheck` |
 | `@types/node` | 22.20.7 in the lockfile | Optional Node/TypeScript type checking |
@@ -436,3 +436,9 @@ pass uses the existing 4-sample render target's [alpha-to-coverage](https://gpuw
 for soft partial cover; the shadow pass uses the same mask with stable world-space sampling.
 The geometric overlay fades into the matching ground tint from 200–400 m, avoiding a second
 near-coplanar surface in the far field. Paused views remain event driven and idle.
+
+The Pages build/verification job uses macOS 26 on ARM64 with Node 26.14.0, matching the
+frozen geometry snapshot reference environment. Deployment still uses Ubuntu. A Linux/x64
+byte-hash difference in legacy vegetation is tracked in T-0046; this is a verification
+limitation, not a requirement for visitors to use a Mac. Frozen expected hashes remain
+unchanged, and all verification checks remain enabled.
